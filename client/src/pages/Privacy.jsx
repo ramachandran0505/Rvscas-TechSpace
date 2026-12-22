@@ -25,7 +25,7 @@ export default function Privacy() {
           <section>
             <h2>Idea & Feedback Submissions</h2>
             <p className="muted">
-              When you submit an idea or feedback, your name, email (for idea tracking), and project details are stored in the department database solely for faculty review, mentoring, and showcase approval.
+              Idea submissions are stored for faculty review, mentoring and tracking. Approved department reviews display your name, batch, rating and comments publicly. Website suggestions are stored separately for site administrators and never appear in public reviews.
             </p>
           </section>
           <section>

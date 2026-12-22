@@ -33,6 +33,19 @@ const readLimiter = rateLimit({
 });
 router.use(readLimiter);
 
+function checkSchedule(req, res, next) {
+  const { startTime, endTime } = req.body || {};
+  if (startTime === undefined && endTime === undefined) return next();
+  if (startTime === null && endTime === null) return next();
+  const valid = v => typeof v === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(v);
+  if (!valid(startTime) || !valid(endTime) || endTime <= startTime) {
+    return res.status(400).json({ message: 'Enter a valid start and later end time on the same day.' });
+  }
+  next();
+}
+router.post('/events', checkSchedule);
+router.put('/events/:id', checkSchedule);
+
 // ---------- Auth ----------
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20, message: { message: 'Too many attempts, try later' } });
 
@@ -61,7 +74,7 @@ const content = {
   events: {
     model: M.Event,
     sort: { date: -1 },
-    fields: ['title', 'description', 'type', 'date', 'venue', 'registrationUrl', 'image'],
+    fields: ['title', 'description', 'type', 'date', 'startTime', 'endTime', 'venue', 'registrationUrl', 'image'],
   },
   achievements: {
     model: M.Achievement,
@@ -164,6 +177,23 @@ router.delete('/ideas/:id', requireAdmin, wrap(async (req, res) => {
   const doc = await M.Idea.findByIdAndDelete(req.params.id);
   if (!doc) return res.status(404).json({ message: 'Not found' });
   res.json({ ok: true });
+}));
+
+// Private suggestions stay outside the public review moderation workflow.
+router.post('/website-feedback', submitLimiter, wrap(async (req, res) => {
+  const { category, message } = req.body || {};
+  if (typeof category !== 'string' || typeof message !== 'string') {
+    return res.status(400).json({ message: 'Choose a topic and enter your suggestion.' });
+  }
+  const item = new M.WebsiteSuggestion({ category, message });
+  if (item.validateSync()) return res.status(400).json({ message: 'Choose a valid topic and enter 10–1,000 characters.' });
+  await item.save();
+  res.status(201).json({ submitted: true });
+}));
+
+router.get('/admin/website-feedback', requireAdmin, wrap(async (req, res) => {
+  res.set('Cache-Control', 'private, no-store');
+  res.json(await M.WebsiteSuggestion.find().sort({ createdAt: -1 }).limit(250).lean());
 }));
 
 // ---------- Feedback ----------

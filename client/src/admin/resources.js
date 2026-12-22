@@ -60,6 +60,8 @@ export const RESOURCES = [
       { name: 'description', label: 'Description', type: 'textarea', group: 'Event Details' },
       { name: 'type', label: 'Type', type: 'select', options: ['Hackathon', 'Workshop', 'Guest Lecture', 'Orientation', 'Other'], group: 'Schedule & Venue' },
       { name: 'date', label: 'Date', type: 'date', required: true, group: 'Schedule & Venue' },
+      { name: 'startTime', label: 'Start (IST, optional)', type: 'time', group: 'Schedule & Venue' },
+      { name: 'endTime', label: 'End (IST, same day)', type: 'time', group: 'Schedule & Venue' },
       { name: 'venue', label: 'Venue', group: 'Schedule & Venue' },
       { name: 'registrationUrl', label: 'Registration URL', type: 'url', group: 'Media & Links' },
       { name: 'image', label: 'Banner Image URL', type: 'url', previewImage: true, group: 'Media & Links' },

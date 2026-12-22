@@ -19,6 +19,12 @@ export default function Contact() {
         <div className="grid-two">
           <div className="panel stack">
             <h2>Department Office</h2>
+            <div className="stack">
+              <strong>College enquiries</strong>
+              <a href="tel:+914222687421">0422 268 7421</a>
+              <a href="mailto:info@rvsgroup.com">info@rvsgroup.com</a>
+              <a href="https://rvscas.ac.in/contact">Official college contact page ↗</a>
+            </div>
             <p className="row nowrap" style={{ alignItems: 'flex-start', margin: 0 }}>
               <Icons.MapPin size={20} />
               <span>
@@ -53,7 +59,7 @@ export default function Contact() {
 
           <div className="panel">
             <h2>Campus Map</h2>
-            <p className="muted">Sulur Campus, Coimbatore (lazy-loaded map).</p>
+            <p className="muted">Sulur Campus, Coimbatore.</p>
             <iframe
               className="map-frame"
               title="RVS College of Arts and Science, Sulur Map"

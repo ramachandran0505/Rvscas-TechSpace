@@ -13,6 +13,7 @@ const Events = lazy(() => import('./pages/Events'));
 const Achievements = lazy(() => import('./pages/Achievements'));
 const Faculty = lazy(() => import('./pages/Faculty'));
 const Alumni = lazy(() => import('./pages/Alumni'));
+const WebsiteFeedback = lazy(() => import('./pages/WebsiteFeedback'));
 const Feedback = lazy(() => import('./pages/Feedback'));
 const SubmitIdea = lazy(() => import('./pages/SubmitIdea'));
 const Contact = lazy(() => import('./pages/Contact'));
@@ -55,6 +56,7 @@ export default function App() {
               <Route path="/achievements" element={<Achievements />} />
               <Route path="/faculty" element={<Faculty />} />
               <Route path="/alumni" element={<Alumni />} />
+              <Route path="/website-feedback" element={<WebsiteFeedback />} />
               <Route path="/feedback" element={<Feedback />} />
               <Route path="/submit-idea" element={<SubmitIdea />} />
               <Route path="/contact" element={<Contact />} />

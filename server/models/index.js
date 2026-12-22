@@ -61,6 +61,8 @@ appSchema.index({ createdAt: -1 });
 const App = model('App', appSchema);
 
 const eventSchema = new Schema({
+  startTime: { type: String, match: /^(?:[01]\d|2[0-3]):[0-5]\d$/ },
+  endTime: { type: String, match: /^(?:[01]\d|2[0-3]):[0-5]\d$/ },
   title: { type: String, required: true, trim: true, maxlength: 160 },
   description: { type: String, trim: true, maxlength: 3000 },
   type: { type: String, enum: ['Hackathon', 'Workshop', 'Guest Lecture', 'Orientation', 'Other'], default: 'Workshop' },
@@ -144,4 +146,11 @@ const Admin = model('Admin', new Schema({
   passwordHash: { type: String, required: true },
 }, opts));
 
-module.exports = { Project, App, Event, Achievement, Faculty, Alumni, Idea, Feedback, Admin };
+const suggestionSchema = new Schema({
+  category: { type: String, required: true, enum: ['Design', 'Mobile experience', 'Bug report', 'Feature request', 'Other'] },
+  message: { type: String, trim: true, required: true, minlength: 10, maxlength: 1000 },
+}, opts);
+suggestionSchema.index({ createdAt: -1 });
+const WebsiteSuggestion = model('WebsiteSuggestion', suggestionSchema);
+
+module.exports = { WebsiteSuggestion, Project, App, Event, Achievement, Faculty, Alumni, Idea, Feedback, Admin };

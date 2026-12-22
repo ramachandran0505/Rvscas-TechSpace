@@ -243,8 +243,8 @@ main#main:focus:not(:focus-visible) {
   padding-left: 100%;
   animation: marquee 32s linear infinite;
 }
-.announce:hover .track,
-.announce:focus-within .track { animation-play-state: paused; }
+.ticker-window:hover .track,
+.ticker-window:focus-within .track { animation-play-state: paused; }
 .announce-item { display: inline-flex; align-items: center; gap: 8px; color: #f7f4f4; }
 .announce-item b { color: var(--amber); }
 @keyframes marquee { to { transform: translateX(-100%); } }
@@ -2887,4 +2887,15 @@ tr:last-child td { border-bottom: 0; }
   }
   .grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
   a::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+}
+
+.announce {display:flex;align-items:center}
+.ticker-window {flex:1;min-width:0;overflow:hidden}
+.ticker-toggle {background:none;color:var(--amber);border:0;border-right:1px solid #ffffff42;min-height:44px;padding:0 14px;font:inherit;font-weight:700;cursor:pointer}
+.ticker-window:focus-within, .ticker-window.is-paused {overflow-x:auto}
+.announce .ticker-window:focus-within .track, .announce .ticker-window.is-paused .track {animation:none; padding-left:14px}
+@media (prefers-reduced-motion:reduce) {
+  .ticker-toggle {display:none}
+  .ticker-window {overflow-x:auto}
+  .announce .ticker-window .track {animation:none; padding-left:14px}
 }

@@ -25,7 +25,7 @@ const toBody = (fields, form) => {
     const v = form[fld.name];
     if (fld.type === 'list') b[fld.name] = splitList(v);
     else if (fld.type === 'number') b[fld.name] = v === '' ? null : Number(v);
-    else if (fld.type === 'date') b[fld.name] = v || null;
+    else if (fld.type === 'time' || fld.type === 'date') b[fld.name] = v || null;
     else if (typeof v === 'string') b[fld.name] = v.trim();
     else b[fld.name] = v;
   }
@@ -136,6 +136,10 @@ export default function ResourceManager({ cfg }) {
       if (f.type === 'tel' && form[f.name] && !/^[+\d\s()-]{6,25}$/.test(String(form[f.name]).trim())) {
         next[f.name] = 'Enter a valid phone number.';
       }
+    }
+    if (cfg.path === 'events' && (form.startTime || form.endTime)) {
+      if (!form.startTime) next.startTime = 'Enter the start time.';
+      if (!form.endTime || form.endTime <= form.startTime) next.endTime = 'Choose a later time on the same day.';
     }
     setFieldErrors(next);
     return Object.keys(next).length === 0;

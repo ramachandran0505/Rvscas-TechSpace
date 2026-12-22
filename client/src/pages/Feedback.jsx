@@ -8,7 +8,7 @@ import { useToast } from '../components/Toast';
 export default function Feedback() {
   const { data, loading, error, reload } = useFetch('/feedback');
   const { toast } = useToast();
-  const [form, setForm] = useState({ name: '', batch: '', rating: 5, message: '' });
+  const [form, setForm] = useState({ name: '', batch: '', rating: '', message: '' });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: '', text: '' });
   const [busy, setBusy] = useState(false);
@@ -20,6 +20,7 @@ export default function Feedback() {
 
   const validate = () => {
     const next = {};
+    if (!form.rating) next.rating = 'Choose a rating.';
     if (!form.name.trim()) next.name = 'Please enter your name.';
     if (!form.message.trim() || form.message.trim().length < 10) {
       next.message = 'Please share at least 10 characters of feedback.';
@@ -45,7 +46,7 @@ export default function Feedback() {
       });
       setStatus({ type: 'ok', text: 'Thank you! Your feedback has been submitted and will appear once approved by faculty.' });
       toast('Feedback submitted!', 'ok');
-      setForm({ name: '', batch: '', rating: 5, message: '' });
+      setForm({ name: '', batch: '', rating: '', message: '' });
       setErrors({});
     } catch (err) {
       setStatus({ type: 'err', text: err.message });
@@ -66,6 +67,10 @@ export default function Feedback() {
         subtitle="Real perspectives from our students. Help us improve and inspire future batches."
       />
       <div className="container section">
+        <div className="row" style={{marginBottom:20, flexWrap:'wrap'}}>
+          <button className="btn" onClick={() => document.getElementById('review-form')?.focus()}>Write a review</button>
+          <a className="btn secondary" href="/website-feedback">Private website suggestion</a>
+        </div>
         <div className="grid-two">
           <div>
             <div className="panel center" style={{ marginBottom: 20 }}>
@@ -99,9 +104,9 @@ export default function Feedback() {
             </Loader>
           </div>
 
-          <form className="panel" onSubmit={submit} noValidate>
+          <form id="review-form" tabIndex={-1} aria-label="Department review" style={{scrollMarginTop:'calc(var(--header-h) + 1rem)'}} className="panel" onSubmit={submit} noValidate>
             <h2>Share Your Feedback</h2>
-            <p className="muted">Reviews are published after quick moderation by department staff.</p>
+            <p className="muted">If approved, your name, batch, rating and review will appear publicly.</p>
             {status.text && (
               <div className={`alert ${status.type}`} role="status" aria-live="polite">
                 {status.type === 'ok' ? <Icons.Check size={18} /> : <Icons.AlertCircle size={18} />}
@@ -138,12 +143,14 @@ export default function Feedback() {
                 />
               </div>
               <div className="field">
-                <label htmlFor="fr">Rating</label>
-                <select id="fr" value={form.rating} onChange={set('rating')}>
+                <label htmlFor="fr">Rating *</label>
+                <select id="fr" required aria-invalid={!!errors.rating} aria-describedby={errors.rating ? 'rating-error' : undefined} value={form.rating} onChange={set('rating')}>
+                  <option value="" disabled>Select rating</option>
                   {[5, 4, 3, 2, 1].map((n) => (
                     <option key={n} value={n}>{n} {n === 1 ? 'Star' : 'Stars'}</option>
                   ))}
                 </select>
+                {errors.rating && <div className="field-err" id="rating-error" role="alert">{errors.rating}</div>}
               </div>
             </div>
 

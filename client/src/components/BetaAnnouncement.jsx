@@ -4,7 +4,7 @@ import { Reveal } from './Common';
 import { Icons } from './Icons';
 
 export const BETA_SITE_URL = 'https://mcatechspace.in';
-export const FEEDBACK_URL = 'https://www.rvscasmcafsd2k25.in/feedback';
+export const FEEDBACK_URL = 'https://www.rvscasmcafsd2k25.in/website-feedback';
 
 const ALLOWED_HOSTNAMES = new Set([
   'rvscasmcafsd2k25.in',
@@ -156,7 +156,7 @@ export function BetaNavButton() {
     close(false);
     if (isLocal) {
       e.preventDefault();
-      navigate('/feedback');
+      navigate('/website-feedback');
     }
   };
 
@@ -230,7 +230,7 @@ export function BetaNavButton() {
               </span>
               <span className="beta-dropdown-text">
                 <strong>Give Feedback</strong>
-                <small>Share your ideas and suggestions.</small>
+                <small>Send a private website suggestion.</small>
               </span>
               <Icons.ChevronRight size={16} className="beta-dropdown-end" aria-hidden="true" />
             </a>
@@ -251,7 +251,7 @@ export function BetaAnnouncementCard() {
   const handleFeedbackClick = (e) => {
     if (isLocal) {
       e.preventDefault();
-      navigate('/feedback');
+      navigate('/website-feedback');
     }
   };
 

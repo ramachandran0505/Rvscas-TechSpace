@@ -7,6 +7,7 @@ import { useToast } from '../components/Toast';
 import Dashboard from './Dashboard';
 import ResourceManager from './ResourceManager';
 import IdeasAdmin from './IdeasAdmin';
+import Suggestions from './Suggestions';
 import FeedbackAdmin from './FeedbackAdmin';
 import { RESOURCES } from './resources';
 
@@ -127,6 +128,7 @@ function AdminMenuLinks({ onNavigate, onLogout }) {
           <ResourceIcon name={r.icon} size={18} /> {r.title}
         </NavLink>
       ))}
+      <NavLink to="/admin/suggestions" onClick={onNavigate}><Icons.MessageSquare size={18} /> Website suggestions</NavLink>
       <NavLink to="/admin/feedback" onClick={onNavigate}><Icons.MessageSquare size={18} /> Feedback</NavLink>
       <button type="button" className="side-link" onClick={onLogout}>
         <Icons.LogOut size={18} /> Logout
@@ -252,6 +254,7 @@ export default function AdminRoutes() {
         <Routes>
           <Route index element={<Dashboard />} />
           <Route path="ideas" element={<IdeasAdmin />} />
+          <Route path="suggestions" element={<Suggestions />} />
           <Route path="feedback" element={<FeedbackAdmin />} />
           {RESOURCES.map((r) => <Route key={r.path} path={r.path} element={<ResourceManager key={r.path} cfg={r} />} />)}
           <Route path="*" element={<Navigate to="/admin" replace />} />

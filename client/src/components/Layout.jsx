@@ -6,6 +6,8 @@ import { Icons, LogoMark } from './Icons';
 import { CommandPalette } from './CommandPalette';
 import { BetaNavButton } from './BetaAnnouncement';
 
+import { start, finish } from '../schedule';
+
 const NAV_ITEMS = [
   { to: '/', label: 'Home', Icon: Icons.Home, nav: true, group: 'Explore', footerLabel: 'Home' },
   { to: '/projects', label: 'Projects', Icon: Icons.Folder, nav: true, group: 'Explore', footerLabel: 'Student Projects' },
@@ -22,23 +24,33 @@ const NAV_ITEMS = [
 ];
 
 function Announcement() {
+  const [paused, setPaused] = useState(false);
   const { data } = useFetch('/events');
-  const today = new Date(new Date().toDateString());
+  const [today, setToday] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setToday(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, []);
   const upcoming = (data || [])
-    .filter((e) => new Date(e.date) >= today)
-    .sort((a, b) => new Date(a.date) - new Date(b.date))
+    .filter((e) => finish(e) > today)
+    .sort((a, b) => start(a) - start(b))
     .slice(0, 4);
 
   if (!upcoming.length) return null;
   return (
     <div className="announce" role="region" aria-label="Upcoming announcements">
+      <button type="button" className="ticker-toggle" onClick={() => setPaused(v => !v)}>
+        {paused ? 'Resume' : 'Pause'}
+      </button>
+      <div className={paused ? "ticker-window is-paused" : "ticker-window"}>
       <div className="track">
         {upcoming.map((e) => (
           <Link key={e._id} to="/events" className="announce-item">
-            <b>UPCOMING:</b>
+            <b>EVENT:</b>
             <span>{e.title} · {fmtDate(e.date)}</span>
           </Link>
         ))}
+      </div>
       </div>
     </div>
   );

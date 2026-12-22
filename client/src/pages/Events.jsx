@@ -1,3 +1,4 @@
+import { start, finish, timed, calendarRange } from '../schedule';
 import { useEffect, useMemo, useState } from 'react';
 import { useFetch, fmtDate } from '../api';
 import { Empty, Loader, PageHero, safeUrl, Thumb } from '../components/Common';
@@ -7,14 +8,10 @@ import { Seo } from '../components/Seo';
 const EVENT_TYPES = ['All', 'Hackathon', 'Workshop', 'Guest Lecture', 'Orientation', 'Other'];
 
 function googleCalUrl(ev) {
-  const start = new Date(ev.date);
-  if (!Number.isFinite(start.getTime())) return 'https://calendar.google.com/calendar/render';
-  const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
-  const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
   const params = new URLSearchParams({
     action: 'TEMPLATE',
     text: ev.title,
-    dates: `${fmt(start)}/${fmt(end)}`,
+    dates: calendarRange(ev),
     details: ev.description || 'RVSCAS Tech Space Event',
     location: ev.venue || 'Department of MCA, RVSCAS, Sulur',
   });
@@ -29,7 +26,7 @@ function NextEventCountdown({ event }) {
     return () => clearInterval(id);
   }, []);
 
-  const diff = Math.max(0, new Date(event.date).getTime() - now);
+  const diff = Math.max(0, start(event) - now);
   const days = Math.floor(diff / 86400000);
   const hours = Math.floor((diff % 86400000) / 3600000);
   const mins = Math.floor((diff % 3600000) / 60000);
@@ -56,28 +53,23 @@ function NextEventCountdown({ event }) {
   );
 }
 
-function parseEventTime(dateVal) {
-  if (!dateVal) return NaN;
-  const t = new Date(dateVal).getTime();
-  return Number.isFinite(t) ? t : NaN;
-}
-
 function EventCard({ e, upcoming }) {
-  const time = parseEventTime(e.date);
+  const time = start(e);
   const validDate = Number.isFinite(time);
-  const d = validDate ? new Date(time) : null;
+  const d = validDate ? new Date(e.date) : null;
   return (
     <article className="card hover">
       {e.image && <Thumb src={e.image} alt={e.title} />}
       <div className="body">
         <div className="row nowrap" style={{ alignItems: 'flex-start' }}>
           <div className="date-badge" aria-label={validDate ? fmtDate(e.date) : 'Date TBA'}>
-            <b>{validDate ? d.getDate() : 'TBA'}</b>
+            <b>{validDate ? d.getUTCDate() : 'TBA'}</b>
             <span>{validDate ? `${d.toLocaleString('en-IN', { month: 'short' })} ${d.getFullYear()}` : 'Schedule'}</span>
           </div>
           <div style={{ minWidth: 0 }}>
             <span className="tag amber">{e.type}</span>
             <h3 style={{ marginTop: 6 }}>{e.title}</h3>
+            <small>{timed(e) ? `${e.startTime}–${e.endTime} IST` : 'Time to be announced'}</small>
             {e.venue && (
               <p className="muted row" style={{ gap: 5, margin: '4px 0 0', fontSize: '0.86rem' }}>
                 <Icons.MapPin size={14} /> <span>{e.venue}</span>
@@ -107,9 +99,10 @@ export default function Events() {
   const { data, loading, error, reload } = useFetch('/events');
   const [typeFilter, setTypeFilter] = useState('All');
 
-  const todayMs = useMemo(() => {
-    const now = new Date();
-    return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const [todayMs, setClock] = useState(Date.now);
+  useEffect(() => {
+    const timer = setInterval(() => setClock(Date.now()), 30000);
+    return () => clearInterval(timer);
   }, []);
   const filtered = useMemo(
     () => (data || []).filter((e) => typeFilter === 'All' || e.type === typeFilter),
@@ -119,30 +112,29 @@ export default function Events() {
     () =>
       filtered
         .filter((e) => {
-          const t = parseEventTime(e.date);
+          const t = finish(e);
           return Number.isFinite(t) && t >= todayMs;
         })
-        .sort((a, b) => parseEventTime(a.date) - parseEventTime(b.date)),
+        .sort((a, b) => start(a) - start(b)),
     [filtered, todayMs]
   );
   const past = useMemo(
     () =>
       filtered
         .filter((e) => {
-          const t = parseEventTime(e.date);
+          const t = finish(e);
           return !Number.isFinite(t) || t < todayMs;
         })
-        .sort((a, b) => (parseEventTime(b.date) || 0) - (parseEventTime(a.date) || 0)),
+        .sort((a, b) => (start(b) || 0) - (start(a) || 0)),
     [filtered, todayMs]
   );
 
   const nextEvent = useMemo(() => {
     const allUpcoming = (data || [])
       .filter((e) => {
-        const t = parseEventTime(e.date);
-        return Number.isFinite(t) && t >= todayMs;
+        return timed(e) && start(e) > todayMs;
       })
-      .sort((a, b) => parseEventTime(a.date) - parseEventTime(b.date));
+      .sort((a, b) => start(a) - start(b));
     return allUpcoming[0] || null;
   }, [data, todayMs]);
 
@@ -151,7 +143,8 @@ export default function Events() {
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: e.title,
-      startDate: e.date,
+      startDate: timed(e) ? new Date(start(e)).toISOString() : e.date.slice(0,10),
+      ...(timed(e) ? { endDate: new Date(finish(e)).toISOString() } : {}),
       description: e.description || e.title,
       location: { '@type': 'Place', name: e.venue || 'RVS College of Arts and Science, Sulur' },
     }))
