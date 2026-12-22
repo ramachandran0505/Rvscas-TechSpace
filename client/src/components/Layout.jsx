@@ -161,13 +161,17 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
 
             <button
               type="button"
-              className="icon-btn menu-btn"
-              onClick={() => setOpen(true)}
-              aria-label="Open navigation menu"
+              className={`icon-btn menu-btn${open ? ' is-open' : ''}`}
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={open}
               aria-controls="mobile-drawer"
             >
-              <Icons.Menu size={20} />
+              <span className="menu-bars" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
             </button>
           </div>
         </div>
@@ -185,8 +189,8 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
               </button>
             </div>
             <nav className="drawer-nav" aria-label="Mobile navigation">
-              {drawerItems.map(({ to, label, Icon }) => (
-                <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>
+              {drawerItems.map(({ to, label, Icon }, idx) => (
+                <NavLink key={to} to={to} end={to === '/'} style={{ '--i': idx }} className={({ isActive }) => (isActive ? 'active' : '')}>
                   <Icon size={18} /> {label}
                 </NavLink>
               ))}

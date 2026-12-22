@@ -56,7 +56,7 @@ export default function Achievements() {
                 {items.map((a) => {
                   const Icon = ICON_MAP[a.category] || Icons.Award;
                   return (
-                    <article className="card hover" key={a._id}>
+                    <article className="card hover achievement-card" key={a._id}>
                       {a.image && <Thumb src={a.image} alt={a.title} />}
                       <div className="body">
                       <div className="row between">

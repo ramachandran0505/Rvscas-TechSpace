@@ -6,6 +6,7 @@ import { Icons } from '../components/Icons';
 import RotatingText from '../components/RotatingText';
 import { Seo } from '../components/Seo';
 import { BetaAnnouncementCard } from '../components/BetaAnnouncement';
+import { DigitalConstellation, TiltCard, WordReveal, useMagnetic } from '../components/DigitalCampusMotion';
 
 const HERO_PHRASES = [
   'Real-World Solutions',
@@ -144,6 +145,40 @@ export default function Home() {
 
   const [heroPaused, setHeroPaused] = useState(false);
   const trackRef = useRef(null);
+  const heroVisualRef = useRef(null);
+  const heroRafRef = useRef(0);
+  const magneticHeroBtn = useMagnetic(0.16);
+
+  useEffect(() => () => {
+    if (heroRafRef.current) window.cancelAnimationFrame(heroRafRef.current);
+  }, []);
+
+  const onHeroPointerMove = (e) => {
+    if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const el = heroVisualRef.current;
+    if (!el) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    if (heroRafRef.current) window.cancelAnimationFrame(heroRafRef.current);
+    heroRafRef.current = window.requestAnimationFrame(() => {
+      el.style.setProperty('--px', `${(nx * 14).toFixed(1)}px`);
+      el.style.setProperty('--py', `${(ny * 10).toFixed(1)}px`);
+      el.style.setProperty('--prx', `${(-ny * 5).toFixed(2)}deg`);
+      el.style.setProperty('--pry', `${(nx * 6).toFixed(2)}deg`);
+    });
+  };
+
+  const onHeroPointerLeave = () => {
+    const el = heroVisualRef.current;
+    if (!el) return;
+    if (heroRafRef.current) window.cancelAnimationFrame(heroRafRef.current);
+    el.style.setProperty('--px', '0px');
+    el.style.setProperty('--py', '0px');
+    el.style.setProperty('--prx', '0deg');
+    el.style.setProperty('--pry', '0deg');
+  };
 
   const s = stats.data;
   const featuredList = featured.data || [];
@@ -181,8 +216,9 @@ export default function Home() {
         jsonLd={jsonLd}
       />
 
-      <section className="hero">
+      <section className="hero" onPointerMove={onHeroPointerMove} onPointerLeave={onHeroPointerLeave}>
         <div className="hero-grid" aria-hidden="true" />
+        <DigitalConstellation />
         <div className="container hero-inner">
           <div className="hero-copy">
             <span className="eyebrow">
@@ -194,7 +230,7 @@ export default function Home() {
               onFocus={() => setHeroPaused(true)}
               onBlur={() => setHeroPaused(false)}
             >
-              Turning Student Ideas Into{' '}
+              <WordReveal text="Turning Student Ideas Into" />{' '}
               <RotatingText words={HERO_PHRASES} interval={3000} paused={heroPaused} />
             </h1>
             <p className="hero-lead">
@@ -203,7 +239,13 @@ export default function Home() {
             </p>
 
             <div className="hero-actions">
-              <Link to="/projects" className="btn amber">
+              <Link
+                to="/projects"
+                ref={magneticHeroBtn.ref}
+                onPointerMove={magneticHeroBtn.onPointerMove}
+                onPointerLeave={magneticHeroBtn.onPointerLeave}
+                className="btn amber btn-magnetic"
+              >
                 Explore Projects <Icons.ArrowRight size={17} />
               </Link>
               <Link to="/submit-idea" className="btn ghost on-dark">
@@ -219,7 +261,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="hero-visual">
+          <div ref={heroVisualRef} className="hero-visual">
             <div className="hero-visual-glow" aria-hidden="true" />
             <img
               src="/hero-globe.webp"
@@ -267,7 +309,7 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <Reveal>
+          <Reveal direction="left">
             <div className="section-head">
               <div>
                 <span className="section-overline">Department Ecosystem</span>
@@ -364,7 +406,7 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <Reveal>
+          <Reveal direction="left">
             <div className="section-head">
               <div>
                 <span className="section-overline">Department Overview</span>
@@ -425,7 +467,13 @@ export default function Home() {
               ) : (
                 <div className="grid">
                   {featuredList.slice(0, 3).map((p, i) => (
-                    <Link to={`/projects/${p._id}`} key={p._id} className="card hover" style={{ color: 'inherit', textDecoration: 'none' }}>
+                    <TiltCard
+                      as={Link}
+                      to={`/projects/${p._id}`}
+                      key={p._id}
+                      className="card hover"
+                      style={{ color: 'inherit', textDecoration: 'none', '--stagger': `${i * 65}ms` }}
+                    >
                       <Thumb text={p.title} src={p.image} i={i} alt={p.title} />
                       <div className="body">
                         <div className="row" style={{ gap: 6 }}>
@@ -443,7 +491,7 @@ export default function Home() {
                           <Tags items={(p.techStack || []).slice(0, 4)} />
                         </div>
                       </div>
-                    </Link>
+                    </TiltCard>
                   ))}
                 </div>
               )}
@@ -454,7 +502,7 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <Reveal>
+          <Reveal direction="left">
             <div className="section-head">
               <div>
                 <span className="section-overline">Workflow</span>
@@ -542,7 +590,7 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <Reveal>
+          <Reveal direction="left">
             <div className="section-head">
               <div>
                 <span className="section-overline">Answers</span>

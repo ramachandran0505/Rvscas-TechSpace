@@ -235,7 +235,7 @@ export function Modal({ onClose, children, footer, label }) {
   );
 }
 
-export function Reveal({ children, className = '' }) {
+export function Reveal({ children, className = '', direction = 'up' }) {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);
 
@@ -266,7 +266,7 @@ export function Reveal({ children, className = '' }) {
     };
   }, []);
 
-  return <div ref={ref} className={`reveal${shown ? ' in' : ''} ${className}`}>{children}</div>;
+  return <div ref={ref} className={`reveal reveal-${direction}${shown ? ' in' : ''} ${className}`}>{children}</div>;
 }
 
 export const splitList = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);

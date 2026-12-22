@@ -4,6 +4,7 @@ import { useFetch } from '../api';
 import { Empty, Loader, PageHero, safeUrl, Tags, Thumb } from '../components/Common';
 import { Icons } from '../components/Icons';
 import { Seo } from '../components/Seo';
+import { TiltCard } from '../components/DigitalCampusMotion';
 
 const CATS = ['All', 'Web', 'Mobile', 'AI/ML', 'IoT', 'Cloud', 'Cybersecurity', 'Data Science', 'Blockchain', 'Other'];
 const PAGE_SIZE = 6;
@@ -150,7 +151,7 @@ export default function Projects() {
             <>
               <div className="grid">
                 {shown.map((p, i) => (
-                  <article className="card hover" key={p._id}>
+                  <TiltCard className="card hover" key={p._id} style={{ '--stagger': `${(i % 6) * 55}ms` }}>
                     <Thumb text={p.title} src={p.image} i={i} alt={p.title} />
                     <div className="body">
                       <div className="row" style={{ gap: 6 }}>
@@ -179,7 +180,7 @@ export default function Projects() {
                         )}
                       </div>
                     </div>
-                  </article>
+                  </TiltCard>
                 ))}
               </div>
 
