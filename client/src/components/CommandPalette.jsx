@@ -102,6 +102,7 @@ export function CommandPalette({ open, onClose }) {
   }, [open]);
 
   const quick = useMemo(() => ([
+    { id: 'q-students', type: 'Page', title: 'Student developers', sub: 'Find portfolios by skill or batch', to: '/students' },
     { id: 'q-projects', type: 'Page', title: 'Browse All Projects', sub: 'Filter by AI/ML, Web, IoT, Mobile', to: '/projects' },
     { id: 'q-idea', type: 'Page', title: 'Submit a New Idea', sub: 'Share your project idea or track status', to: '/submit-idea' },
     { id: 'q-events', type: 'Page', title: 'Upcoming Events & Hackathons', sub: 'Workshops, orientations, guest talks', to: '/events' },

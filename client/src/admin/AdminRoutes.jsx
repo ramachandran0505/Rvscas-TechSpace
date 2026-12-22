@@ -1,3 +1,4 @@
+import StudentAdmin from './StudentAdmin';
 import CampusAdmin from './CampusAdmin';
 import { useEffect, useRef, useState } from 'react';
 import { Routes, Route, NavLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
@@ -129,6 +130,7 @@ function AdminMenuLinks({ onNavigate, onLogout }) {
           <ResourceIcon name={r.icon} size={18} /> {r.title}
         </NavLink>
       ))}
+      <NavLink to="/admin/students" onClick={onNavigate}><Icons.Users size={18} /> Student profiles</NavLink>
       <NavLink to="/admin/campus" onClick={onNavigate}><Icons.Trophy size={18} /> Awards & seats</NavLink>
       <NavLink to="/admin/suggestions" onClick={onNavigate}><Icons.MessageSquare size={18} /> Website suggestions</NavLink>
       <NavLink to="/admin/feedback" onClick={onNavigate}><Icons.MessageSquare size={18} /> Feedback</NavLink>
@@ -256,6 +258,7 @@ export default function AdminRoutes() {
         <Routes>
           <Route index element={<Dashboard />} />
           <Route path="ideas" element={<IdeasAdmin />} />
+          <Route path="students" element={<StudentAdmin />} />
           <Route path="campus" element={<CampusAdmin />} />
           <Route path="suggestions" element={<Suggestions />} />
           <Route path="feedback" element={<FeedbackAdmin />} />

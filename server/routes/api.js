@@ -252,6 +252,7 @@ router.delete('/feedback/:id', requireAdmin, wrap(async (req, res) => {
 
 const campus = require('./campus');
 campus.install(router, wrap, submitLimiter);
+require('./students')(router, wrap);
 
 // ---------- Stats ----------
 router.get('/stats', publicCache, wrap(async (req, res) => {

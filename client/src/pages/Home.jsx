@@ -20,10 +20,10 @@ const HERO_PHRASES = [
 
 const QUICK_ACCESS = [
   {
-    to: '/apps',
-    title: 'Google Play Apps',
-    text: 'Try live Android apps built and shipped by our MCA cohorts.',
-    Icon: Icons.Smartphone,
+    to: '/students',
+    title: 'Student developers',
+    text: 'Meet the teams and explore their individual portfolios.',
+    Icon: Icons.Code,
   },
   {
     to: '/faculty',
