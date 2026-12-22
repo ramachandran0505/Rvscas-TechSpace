@@ -1,4 +1,4 @@
-# RVSCAS DevSphere
+# RVSCAS Tech Space
 
 Innovation portal of the **Department of MCA, RVS College of Arts and Science**.
 MERN stack: React (Vite) + Node/Express + MongoDB. Admin-only login, public idea and feedback forms.
@@ -39,7 +39,7 @@ Log in at `/admin` and edit or delete the sample items in each section. Names li
 
 1. **MongoDB Atlas** (database)
    - Create a free M0 cluster, add a database user, and under *Network Access* allow `0.0.0.0/0`.
-   - Copy the connection string, add a database name: `mongodb+srv://USER:PASS@cluster.mongodb.net/rvscas_devsphere`.
+   - Copy the connection string, add a database name: `mongodb+srv://USER:PASS@cluster.mongodb.net/rvscas_techspace`.
 2. **Seed once from your computer**
    - `cd server && MONGO_URI="<atlas string>" ADMIN_PASSWORD="<strong password>" npm run seed`
 3. **Render** (backend): New → Web Service → connect your GitHub repo.
