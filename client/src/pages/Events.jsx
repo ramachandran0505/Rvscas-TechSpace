@@ -1,6 +1,7 @@
 import { start, finish, timed, calendarRange } from '../schedule';
 import { useEffect, useMemo, useState } from 'react';
-import { useFetch, fmtDate } from '../api';
+import { useOutletContext } from 'react-router-dom';
+import { fmtDate } from '../api';
 import { Empty, Loader, PageHero, safeUrl, Thumb } from '../components/Common';
 import { Icons } from '../components/Icons';
 import { Seo } from '../components/Seo';
@@ -96,7 +97,7 @@ function EventCard({ e, upcoming }) {
 }
 
 export default function Events() {
-  const { data, loading, error, reload } = useFetch('/events');
+  const { data, loading, error, reload } = useOutletContext().events;
   const [typeFilter, setTypeFilter] = useState('All');
 
   const [todayMs, setClock] = useState(Date.now);

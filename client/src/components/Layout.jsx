@@ -23,9 +23,9 @@ const NAV_ITEMS = [
   { to: '/privacy', label: 'Privacy & Terms', Icon: Icons.Lock, group: 'Staff', footerLabel: 'Privacy & Terms (Cookie-free)', hideInDrawer: true },
 ];
 
-function Announcement() {
+function Announcement({ data }) {
   const [paused, setPaused] = useState(false);
-  const { data } = useFetch('/events');
+
   const [today, setToday] = useState(Date.now);
   useEffect(() => {
     const timer = setInterval(() => setToday(Date.now()), 30000);
@@ -338,6 +338,7 @@ function BackToTop() {
 export function PublicLayout({ theme, toggleTheme }) {
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith('/admin');
+  const events = useFetch('/events', false, { skip: isAdmin });
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
@@ -354,11 +355,11 @@ export function PublicLayout({ theme, toggleTheme }) {
   return (
     <>
       <a className="skip-link" href="#main">Skip to main content</a>
-      {!isAdmin && <Announcement />}
+      {!isAdmin && <Announcement data={events.data} />}
       <Header theme={theme} toggleTheme={toggleTheme} onOpenSearch={() => setPaletteOpen(true)} />
       <main id="main" tabIndex={-1}>
         <div key={pathname} className="page-enter">
-          <Outlet />
+          <Outlet context={{ events }} />
         </div>
       </main>
       {!isAdmin && <Footer />}

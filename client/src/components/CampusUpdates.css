@@ -1,0 +1,52 @@
+.campus-feeds {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(24px,5vw,80px);
+}
+.campus-feed {
+  border-top:3px solid var(--primary);
+  padding-top:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.campus-feed:last-child {border-color:var(--amber)}
+.campus-feed h2 {font-size:clamp(1.45rem,2.4vw,2rem);margin:4px 0 14px}
+.campus-feed ul {list-style:none;margin:0 0 12px;padding:0;width:100%}
+.campus-feed li {
+  display:grid;
+  grid-template-columns:56px minmax(0,1fr);
+  align-items:start;
+  gap:16px;
+  padding:18px 0;
+  border-bottom:1px solid var(--border);
+}
+.campus-feed h3 {font-size:1.08rem;margin:3px 0}
+.campus-feed p {font-size:.925rem;color:var(--muted);margin:0}
+.campus-date,.campus-medal {
+  display:grid;justify-items:center;align-content:center;
+  border-radius:12px;
+  padding:8px 0;
+  background:var(--primary);
+  color:var(--primary-text);
+  font-weight:700;
+  line-height:1.2;
+  font-size:.8rem;
+}
+.campus-date strong {font-size:1.35rem}
+.campus-date small {margin-top:3px}
+.campus-medal {height:56px;border-radius:50%;background:#ffebad;color:#6b3800}
+.campus-feeds a {display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:700;color:var(--text)}
+.campus-more {margin-top:auto}
+.campus-register {font-size:.9rem;text-decoration:underline;text-underline-offset:4px}
+.home-apps .card {border-top:3px solid var(--amber)}
+.home-projects .card .body {gap:12px}
+.home-projects .project-open {display:flex;align-items:center;gap:8px;font-weight:700;margin-top:12px}
+.home-reviews blockquote {margin:6px 0 18px;padding-inline-start:14px;border-inline-start:3px solid var(--amber);font-size:1.03rem;line-height:1.7;overflow-wrap:anywhere}
+.home-reviews .review-slide {height:100%}
+@media(max-width:799px) {
+  .campus-feeds {grid-template-columns:minmax(0,1fr);gap:32px}
+  .campus-feed li {gap:12px}
+}
