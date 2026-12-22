@@ -56,10 +56,11 @@ export default function IdeasAdmin() {
   };
 
   const save = async () => {
+    if (busy) return;
     setBusy(true);
     setErr('');
     try {
-      await api(`/ideas/${sel._id}`, { method: 'PATCH', body: { status, adminNote: note }, auth: true });
+      await api(`/ideas/${sel._id}`, { method: 'PATCH', body: { status, adminNote: note.trim() }, auth: true });
       toast('Idea updated', 'ok');
       setSel(null);
       reload();
@@ -86,9 +87,10 @@ export default function IdeasAdmin() {
   };
 
   const bulkDelete = async () => {
-    if (!selectedIds.length) return;
+    if (busy || !selectedIds.length) return;
     const ok = await confirm({ title: 'Delete selected ideas', message: `Delete ${selectedIds.length} selected ideas permanently?`, confirmLabel: 'Delete all' });
     if (!ok) return;
+    setBusy(true);
     try {
       await Promise.all(selectedIds.map((id) => api(`/ideas/${id}`, { method: 'DELETE', auth: true })));
       toast(`Deleted ${selectedIds.length} ideas`, 'ok');
@@ -97,6 +99,7 @@ export default function IdeasAdmin() {
     } catch (e) {
       toast(e.message, 'err');
     }
+    setBusy(false);
   };
 
   const toggleRow = (id) => setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -107,7 +110,7 @@ export default function IdeasAdmin() {
       <div className="row between" style={{ marginBottom: 14 }}>
         <h1 style={{ margin: 0 }}>Student Ideas</h1>
         {selectedIds.length > 0 && (
-          <button type="button" className="btn small danger" onClick={bulkDelete}>
+          <button type="button" className="btn small danger" disabled={busy} onClick={bulkDelete}>
             <Icons.Trash size={15} /> Delete selected ({selectedIds.length})
           </button>
         )}
@@ -141,11 +144,17 @@ export default function IdeasAdmin() {
                       onChange={(e) => setSelectedIds(e.target.checked ? rows.map((r) => r._id) : [])}
                     />
                   </th>
-                  <th><button type="button" className="sort-btn" onClick={() => toggleSort('title')}>Title</button></th>
-                  <th><button type="button" className="sort-btn" onClick={() => toggleSort('submittedBy')}>By</button></th>
-                  <th><button type="button" className="sort-btn" onClick={() => toggleSort('domain')}>Domain</button></th>
-                  <th><button type="button" className="sort-btn" onClick={() => toggleSort('status')}>Status</button></th>
-                  <th><button type="button" className="sort-btn" onClick={() => toggleSort('createdAt')}>Date</button></th>
+                  {[
+                    ['title', 'Title'],
+                    ['submittedBy', 'By'],
+                    ['domain', 'Domain'],
+                    ['status', 'Status'],
+                    ['createdAt', 'Date'],
+                  ].map(([k, lbl]) => (
+                    <th key={k} aria-sort={sortBy.key === k ? (sortBy.dir === 1 ? 'ascending' : 'descending') : 'none'}>
+                      <button type="button" className="sort-btn" onClick={() => toggleSort(k)}>{lbl}</button>
+                    </th>
+                  ))}
                   <th />
                 </tr>
               </thead>
@@ -183,7 +192,7 @@ export default function IdeasAdmin() {
             </>
           }
         >
-          <h3 style={{ marginBottom: 8 }}>{sel.title}</h3>
+          <h2 style={{ marginBottom: 8, fontSize: '1.1rem' }}>{sel.title}</h2>
           <p><b>Problem:</b> {sel.problem}</p>
           {sel.solution && <p><b>Solution:</b> {sel.solution}</p>}
           <Tags items={sel.techStack} />

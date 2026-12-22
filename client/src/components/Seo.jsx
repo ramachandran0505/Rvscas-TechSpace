@@ -13,7 +13,7 @@ function setMeta(attr, key, val) {
   el.setAttribute('content', val);
 }
 
-export function Seo({ title, description = DEFAULT_DESC, path = '/', jsonLd }) {
+export function Seo({ title, description = DEFAULT_DESC, path = '/', jsonLd, noindex = false }) {
   useEffect(() => {
     const fullTitle = title ? `${title} | ${SITE}` : `${SITE} — Department of MCA Innovation Portal`;
     document.title = fullTitle;
@@ -43,11 +43,25 @@ export function Seo({ title, description = DEFAULT_DESC, path = '/', jsonLd }) {
       s.textContent = JSON.stringify(jsonLd);
       document.head.appendChild(s);
     }
+    let robots = document.head.querySelector('meta[name="robots"]');
+    if (noindex) {
+      if (!robots) {
+        robots = document.createElement('meta');
+        robots.setAttribute('name', 'robots');
+        document.head.appendChild(robots);
+      }
+      robots.setAttribute('content', 'noindex, nofollow');
+    } else if (robots) {
+      robots.remove();
+    }
     return () => {
       const el = document.getElementById(scriptId);
       if (el) el.remove();
+      if (noindex) {
+        document.head.querySelector('meta[name="robots"]')?.remove();
+      }
     };
-  }, [title, description, path, jsonLd]);
+  }, [title, description, path, jsonLd, noindex]);
 
   return null;
 }

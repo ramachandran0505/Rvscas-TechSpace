@@ -94,7 +94,7 @@ export const RESOURCES = [
       { name: 'qualification', label: 'Qualification', group: 'Profile' },
       { name: 'specialization', label: 'Specialization', group: 'Profile' },
       { name: 'email', label: 'Email', type: 'email', group: 'Contact & Display' },
-      { name: 'phone', label: 'Contact Number', group: 'Contact & Display' },
+      { name: 'phone', label: 'Contact Number', type: 'tel', group: 'Contact & Display' },
       { name: 'order', label: 'Display order', type: 'number', hint: 'Smaller number shows first', group: 'Contact & Display' },
     ],
   },

@@ -7,16 +7,31 @@ export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
   const [dialog, setDialog] = useState(null);
   const cancelRef = useRef(null);
+  const timersRef = useRef(new Map());
 
   const dismiss = useCallback((id) => {
+    const timer = timersRef.current.get(id);
+    if (timer) {
+      window.clearTimeout(timer);
+      timersRef.current.delete(id);
+    }
     setToasts((list) => list.filter((t) => t.id !== id));
   }, []);
 
   const toast = useCallback((message, type = 'info') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     setToasts((list) => [...list, { id, message, type }]);
-    setTimeout(() => dismiss(id), 4200);
+    const timer = window.setTimeout(() => dismiss(id), 4200);
+    timersRef.current.set(id, timer);
   }, [dismiss]);
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      timers.clear();
+    };
+  }, []);
 
   const confirm = useCallback((opts) => new Promise((resolve) => {
     const cfg = typeof opts === 'string' ? { message: opts } : opts;

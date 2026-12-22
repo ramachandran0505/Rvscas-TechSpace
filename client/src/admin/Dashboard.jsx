@@ -60,7 +60,7 @@ function MonthlyChart({ monthly }) {
           </table>
         </div>
       ) : (
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Ideas submitted per month over the last six months" style={{ width: '100%', maxWidth: 540 }}>
+        <svg viewBox={`0 0 ${W} ${H}`} aria-label="Ideas submitted per month over the last six months" style={{ width: '100%', maxWidth: 540 }}>
           <line x1={pad} y1={H - pad} x2={W - pad} y2={H - pad} stroke="var(--border)" strokeWidth="1" />
           <polygon fill="var(--primary)" fillOpacity="0.12" points={areaPts} />
           <polyline fill="none" stroke="var(--primary)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" points={pts.map((p) => p.join(',')).join(' ')} />
@@ -133,11 +133,11 @@ export default function Dashboard() {
             <div className="grid-two">
               <div className="panel"><MonthlyChart monthly={s.monthly} /></div>
               <div className="panel">
-                <h3 style={{ marginBottom: 14 }}>Projects by category</h3>
+                <h2 style={{ marginBottom: 14, fontSize: '1.05rem' }}>Projects by category</h2>
                 <Bars rows={(s.byCategory || []).map((c) => ({ label: c._id || 'Other', count: c.count }))} />
               </div>
               <div className="panel">
-                <h3 style={{ marginBottom: 14 }}>Ideas by status</h3>
+                <h2 style={{ marginBottom: 14, fontSize: '1.05rem' }}>Ideas by status</h2>
                 <Bars rows={(s.byStatus || []).map((c) => ({ label: c._id || 'Other', count: c.count }))} />
               </div>
             </div>

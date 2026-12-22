@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:rvscas:techspace-portal:site",
+      "displayName": "RVSCAS Tech Space Portal",
+      "description": "Public innovation portal of the Department of MCA at RVS College of Arts and Science, Sulur, Coimbatore, showcasing student projects, Google Play apps, events, faculty, alumni, and idea submissions.",
+      "type": "text/html",
+      "url": "https://mcatechspace.in/",
+      "tags": ["education", "mca", "student-projects", "rvscas", "coimbatore"],
+      "representativeQueries": [
+        "Browse MCA student projects at RVS College of Arts and Science",
+        "View published Google Play apps by RVSCAS MCA students",
+        "Check upcoming hackathons and workshops at RVSCAS Tech Space"
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { useFetch, fmtDate } from '../api';
 import { COLLEGE, DEPT, LOCATION } from './Common';
 import { Icons, LogoMark } from './Icons';
 import { CommandPalette } from './CommandPalette';
+import { BetaNavButton } from './BetaAnnouncement';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home', Icon: Icons.Home, nav: true, group: 'Explore', footerLabel: 'Home' },
@@ -156,6 +157,8 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
               {theme === 'dark' ? <Icons.Sun size={18} /> : <Icons.Moon size={18} />}
             </button>
 
+            <BetaNavButton />
+
             <button
               type="button"
               className="icon-btn menu-btn"
@@ -230,7 +233,7 @@ function Footer() {
             <div className="footer-brand-head">
               <LogoMark size={46} />
               <div>
-                <h4 className="footer-title">RVSCAS Tech Space</h4>
+                <h2 className="footer-title">RVSCAS Tech Space</h2>
                 <span className="footer-sub">{DEPT}</span>
               </div>
             </div>
@@ -255,7 +258,7 @@ function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4>Explore</h4>
+            <h2>Explore</h2>
             <ul className="footer-links">
               {explore.map((i) => (
                 <li key={i.to}><Link to={i.to}>{i.footerLabel}</Link></li>
@@ -264,7 +267,7 @@ function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4>Community</h4>
+            <h2>Community</h2>
             <ul className="footer-links">
               {community.map((i) => (
                 <li key={i.to}><Link to={i.to}>{i.footerLabel}</Link></li>
@@ -273,7 +276,7 @@ function Footer() {
           </div>
 
           <div className="footer-col footer-col-staff">
-            <h4>Staff &amp; Legal</h4>
+            <h2>Staff &amp; Legal</h2>
             <ul className="footer-links">
               {staff.map((i) => (
                 <li key={i.to}><Link to={i.to}>{i.footerLabel}</Link></li>

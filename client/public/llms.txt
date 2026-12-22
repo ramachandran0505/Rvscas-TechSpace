@@ -1,0 +1,19 @@
+# RVSCAS Tech Space
+
+> Official student innovation hub of the Department of Master of Computer Applications (MCA), RVS College of Arts and Science, Sulur, Coimbatore, Tamil Nadu, India.
+
+RVSCAS Tech Space showcases full-stack student projects, published Google Play applications, department events and hackathons, student achievements, faculty mentors, alumni journeys, and an idea submission & tracking portal.
+
+## Public Pages
+
+- [Home](https://mcatechspace.in/): Overview, live department statistics, featured student projects, published apps, and student reviews.
+- [Student Projects](https://mcatechspace.in/projects): Searchable and filterable catalog of MCA mini and major software projects across Web, Mobile, AI/ML, IoT, Cloud, Cybersecurity, and Data Science.
+- [Published Apps](https://mcatechspace.in/apps): Android applications built and published on Google Play by MCA cohorts.
+- [Events & Hackathons](https://mcatechspace.in/events): Upcoming and past workshops, hackathons, guest lectures, and orientations.
+- [Achievements](https://mcatechspace.in/achievements): Student awards, hackathon wins, certifications, and publications.
+- [Faculty Mentors](https://mcatechspace.in/faculty): Directory of Department of MCA faculty mentors and specializations.
+- [Alumni Corner](https://mcatechspace.in/alumni): Graduate stories and industry career paths.
+- [Student Feedback](https://mcatechspace.in/feedback): Verified student reviews and feedback submission form.
+- [Submit & Track Idea](https://mcatechspace.in/submit-idea): Pitch new student project ideas and track review status by Idea ID.
+- [Contact & Campus](https://mcatechspace.in/contact): Sulur campus address, contact details, and map.
+- [Privacy & Terms](https://mcatechspace.in/privacy): Privacy policy and terms of use.

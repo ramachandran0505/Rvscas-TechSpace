@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 
 export default function RotatingText({ words = [], interval = 3000, paused = false, className = '' }) {
-  const [index, setIndex] = useState(0);
-  const [prevIndex, setPrevIndex] = useState(null);
+  const [{ index, prevIndex }, setCycle] = useState({ index: 0, prevIndex: null });
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   );
@@ -30,10 +29,10 @@ export default function RotatingText({ words = [], interval = 3000, paused = fal
       return undefined;
     }
     const timer = window.setInterval(() => {
-      setIndex((current) => {
-        setPrevIndex(current);
-        return (current + 1) % words.length;
-      });
+      setCycle((c) => ({
+        prevIndex: c.index,
+        index: (c.index + 1) % words.length,
+      }));
     }, interval);
     return () => window.clearInterval(timer);
   }, [words.length, interval, reducedMotion, tabHidden, paused, selfPaused]);

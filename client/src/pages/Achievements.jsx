@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useFetch, fmtDate } from '../api';
-import { Empty, Loader, PageHero } from '../components/Common';
+import { Empty, Loader, PageHero, Thumb } from '../components/Common';
 import { Icons } from '../components/Icons';
 import { Seo } from '../components/Seo';
 
@@ -50,12 +50,15 @@ export default function Achievements() {
           {!items.length ? (
             <Empty title="No achievements found" text="Try selecting another category." />
           ) : (
-            <div className="grid">
-              {items.map((a) => {
-                const Icon = ICON_MAP[a.category] || Icons.Award;
-                return (
-                  <article className="card hover" key={a._id}>
-                    <div className="body">
+            <>
+              <h2 className="sr-only">Recognized Achievements</h2>
+              <div className="grid">
+                {items.map((a) => {
+                  const Icon = ICON_MAP[a.category] || Icons.Award;
+                  return (
+                    <article className="card hover" key={a._id}>
+                      {a.image && <Thumb src={a.image} alt={a.title} />}
+                      <div className="body">
                       <div className="row between">
                         <div className="ico-badge"><Icon size={22} /></div>
                         <span className="tag amber">{a.category}</span>
@@ -76,7 +79,8 @@ export default function Achievements() {
                   </article>
                 );
               })}
-            </div>
+              </div>
+            </>
           )}
         </Loader>
       </div>

@@ -73,14 +73,14 @@ export default function Faculty() {
                       <td data-label="Contact">
                         {f.email || f.phone ? (
                           <div className="faculty-contact">
-                            {f.email && (
-                              <a href={`mailto:${f.email}`}>
-                                <Icons.Mail size={14} /> <span>{f.email}</span>
+                            {f.email?.trim() && (
+                              <a href={`mailto:${f.email.trim()}`}>
+                                <Icons.Mail size={14} /> <span>{f.email.trim()}</span>
                               </a>
                             )}
-                            {f.phone && (
-                              <a href={`tel:${f.phone}`}>
-                                <Icons.Phone size={14} /> <span>{f.phone}</span>
+                            {f.phone?.trim() && (
+                              <a href={`tel:${f.phone.trim()}`}>
+                                <Icons.Phone size={14} /> <span>{f.phone.trim()}</span>
                               </a>
                             )}
                           </div>

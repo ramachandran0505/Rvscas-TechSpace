@@ -5,8 +5,7 @@ import { PublicLayout } from './components/Layout';
 import { CardSkeleton } from './components/Common';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ToastProvider } from './components/Toast';
-
-const Home = lazy(() => import('./pages/Home'));
+import Home from './pages/Home';
 const Projects = lazy(() => import('./pages/Projects'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const Apps = lazy(() => import('./pages/Apps'));

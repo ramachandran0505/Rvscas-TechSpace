@@ -2,96 +2,145 @@ const mongoose = require('mongoose');
 const { Schema, model } = mongoose;
 
 const opts = { timestamps: true };
+const EMAIL_RX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SAFE_URL_RX = /^(https?:\/\/[^\s]+|\/[^\s]*)$/i;
 
-const Project = model('Project', new Schema({
-  title: { type: String, required: true, trim: true },
-  description: { type: String, required: true },
+const safeUrlField = (maxlength = 500) => ({
+  type: String,
+  trim: true,
+  maxlength,
+  validate: {
+    validator: (v) => !v || SAFE_URL_RX.test(v),
+    message: 'URL must start with https://, http://, or /',
+  },
+});
+
+const emailField = (required = false, extra = {}) => ({
+  type: String,
+  required,
+  trim: true,
+  lowercase: true,
+  maxlength: 150,
+  validate: {
+    validator: (v) => !v || EMAIL_RX.test(v),
+    message: 'Please provide a valid email address',
+  },
+  ...extra,
+});
+
+const projectSchema = new Schema({
+  title: { type: String, required: true, trim: true, maxlength: 160 },
+  description: { type: String, required: true, trim: true, maxlength: 5000 },
   category: { type: String, enum: ['Web', 'Mobile', 'AI/ML', 'IoT', 'Cloud', 'Cybersecurity', 'Data Science', 'Blockchain', 'Other'], default: 'Web' },
-  techStack: [String],
-  team: [String],
-  guide: String,
-  batch: String,
+  techStack: [{ type: String, trim: true, maxlength: 60 }],
+  team: [{ type: String, trim: true, maxlength: 100 }],
+  guide: { type: String, trim: true, maxlength: 120 },
+  batch: { type: String, trim: true, maxlength: 40 },
   type: { type: String, enum: ['Mini', 'Major'], default: 'Mini' },
-  githubUrl: String,
-  demoUrl: String,
-  image: String,
+  githubUrl: safeUrlField(),
+  demoUrl: safeUrlField(),
+  image: safeUrlField(),
   featured: { type: Boolean, default: false },
-}, opts));
+}, opts);
+projectSchema.index({ featured: -1, createdAt: -1 });
+projectSchema.index({ category: 1, batch: 1, type: 1 });
+const Project = model('Project', projectSchema);
 
-const App = model('App', new Schema({
-  name: { type: String, required: true, trim: true },
-  tagline: String,
-  description: String,
-  icon: String,
-  developers: [String],
+const appSchema = new Schema({
+  name: { type: String, required: true, trim: true, maxlength: 120 },
+  tagline: { type: String, trim: true, maxlength: 200 },
+  description: { type: String, trim: true, maxlength: 3000 },
+  icon: safeUrlField(),
+  developers: [{ type: String, trim: true, maxlength: 100 }],
   rating: { type: Number, min: 0, max: 5, default: 0 },
-  downloads: String,
-  playStoreUrl: String,
-  demoUrl: String,
-}, opts));
+  downloads: { type: String, trim: true, maxlength: 40 },
+  playStoreUrl: safeUrlField(),
+  demoUrl: safeUrlField(),
+}, opts);
+appSchema.index({ createdAt: -1 });
+const App = model('App', appSchema);
 
-const Event = model('Event', new Schema({
-  title: { type: String, required: true, trim: true },
-  description: String,
+const eventSchema = new Schema({
+  title: { type: String, required: true, trim: true, maxlength: 160 },
+  description: { type: String, trim: true, maxlength: 3000 },
   type: { type: String, enum: ['Hackathon', 'Workshop', 'Guest Lecture', 'Orientation', 'Other'], default: 'Workshop' },
   date: { type: Date, required: true },
-  venue: String,
-  registrationUrl: String,
-  image: String,
-}, opts));
+  venue: { type: String, trim: true, maxlength: 200 },
+  registrationUrl: safeUrlField(),
+  image: safeUrlField(),
+}, opts);
+eventSchema.index({ date: -1 });
+const Event = model('Event', eventSchema);
 
-const Achievement = model('Achievement', new Schema({
-  title: { type: String, required: true, trim: true },
-  description: String,
+const achievementSchema = new Schema({
+  title: { type: String, required: true, trim: true, maxlength: 160 },
+  description: { type: String, trim: true, maxlength: 3000 },
   category: { type: String, enum: ['Hackathon', 'Publication', 'Certification', 'Award', 'Other'], default: 'Award' },
-  winners: [String],
+  winners: [{ type: String, trim: true, maxlength: 100 }],
   date: Date,
-  image: String,
-}, opts));
+  image: safeUrlField(),
+}, opts);
+achievementSchema.index({ date: -1 });
+const Achievement = model('Achievement', achievementSchema);
 
-const Faculty = model('Faculty', new Schema({
-  name: { type: String, required: true, trim: true },
-  designation: String,
-  qualification: String,
-  specialization: String,
-  email: String,
-  phone: String,
+const facultySchema = new Schema({
+  name: { type: String, required: true, trim: true, maxlength: 120 },
+  designation: { type: String, trim: true, maxlength: 120 },
+  qualification: { type: String, trim: true, maxlength: 120 },
+  specialization: { type: String, trim: true, maxlength: 200 },
+  email: emailField(false),
+  phone: { type: String, trim: true, maxlength: 30 },
   order: { type: Number, default: 0 },
-}, opts));
+}, opts);
+facultySchema.index({ order: 1, name: 1 });
+const Faculty = model('Faculty', facultySchema);
 
-const Alumni = model('Alumni', new Schema({
-  name: { type: String, required: true, trim: true },
-  batch: String,
-  company: String,
-  role: String,
-  story: String,
-  photo: String,
-  linkedin: String,
-}, opts));
+const alumniSchema = new Schema({
+  name: { type: String, required: true, trim: true, maxlength: 120 },
+  batch: { type: String, trim: true, maxlength: 40 },
+  company: { type: String, trim: true, maxlength: 120 },
+  role: { type: String, trim: true, maxlength: 120 },
+  story: { type: String, trim: true, maxlength: 3000 },
+  photo: safeUrlField(),
+  linkedin: safeUrlField(),
+}, opts);
+alumniSchema.index({ createdAt: -1 });
+const Alumni = model('Alumni', alumniSchema);
 
-const Idea = model('Idea', new Schema({
+const ideaSchema = new Schema({
   title: { type: String, required: true, trim: true, maxlength: 150 },
-  problem: { type: String, required: true, maxlength: 3000 },
-  solution: { type: String, maxlength: 3000 },
-  domain: { type: String, default: 'Web' },
-  techStack: [String],
+  problem: { type: String, required: true, trim: true, maxlength: 3000 },
+  solution: { type: String, trim: true, maxlength: 3000 },
+  domain: { type: String, trim: true, maxlength: 60, default: 'Web' },
+  techStack: [{ type: String, trim: true, maxlength: 60 }],
   submittedBy: { type: String, required: true, trim: true, maxlength: 100 },
-  email: { type: String, required: true, trim: true, lowercase: true, maxlength: 150 },
-  batch: String,
+  email: emailField(true),
+  batch: { type: String, trim: true, maxlength: 40 },
   status: { type: String, enum: ['Submitted', 'Under Review', 'Approved', 'In Progress', 'Completed', 'Rejected'], default: 'Submitted' },
-  adminNote: String,
-}, opts));
+  adminNote: { type: String, trim: true, maxlength: 1000 },
+}, opts);
+ideaSchema.index({ status: 1, createdAt: -1 });
+ideaSchema.index({ createdAt: -1 });
+const Idea = model('Idea', ideaSchema);
 
-const Feedback = model('Feedback', new Schema({
+const feedbackSchema = new Schema({
   name: { type: String, required: true, trim: true, maxlength: 100 },
-  batch: { type: String, maxlength: 50 },
-  rating: { type: Number, min: 1, max: 5, required: true },
-  message: { type: String, required: true, maxlength: 1000 },
+  batch: { type: String, trim: true, maxlength: 50 },
+  rating: {
+    type: Number,
+    min: 1,
+    max: 5,
+    required: true,
+    validate: { validator: Number.isInteger, message: 'Rating must be an integer between 1 and 5' },
+  },
+  message: { type: String, required: true, trim: true, maxlength: 1000 },
   approved: { type: Boolean, default: false },
-}, opts));
+}, opts);
+feedbackSchema.index({ approved: 1, createdAt: -1 });
+const Feedback = model('Feedback', feedbackSchema);
 
 const Admin = model('Admin', new Schema({
-  email: { type: String, required: true, unique: true, lowercase: true },
+  email: emailField(true, { unique: true }),
   passwordHash: { type: String, required: true },
 }, opts));
 

@@ -6,6 +6,9 @@ import { Icons } from './Icons';
 export function CommandPalette({ open, onClose }) {
   const navigate = useNavigate();
   const inputRef = useRef(null);
+  const panelRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
   const fetchedRef = useRef(false);
   const [q, setQ] = useState('');
   const [idx, setIdx] = useState(0);
@@ -14,12 +17,13 @@ export function CommandPalette({ open, onClose }) {
 
   useEffect(() => {
     if (!open) return undefined;
+    let cancelled = false;
     const prev = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     setQ('');
     setIdx(0);
-    setTimeout(() => inputRef.current?.focus(), 10);
+    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 10);
 
     if (!fetchedRef.current) {
       fetchedRef.current = true;
@@ -30,6 +34,7 @@ export function CommandPalette({ open, onClose }) {
         api('/events').catch(() => []),
         api('/faculty').catch(() => []),
       ]).then(([projects, apps, events, faculty]) => {
+        if (cancelled) return;
         const safe = (arr) => (Array.isArray(arr) ? arr : []);
         setItems([
           ...safe(projects).map((p) => ({
@@ -66,15 +71,35 @@ export function CommandPalette({ open, onClose }) {
     }
 
     const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      if (e.key === 'Tab' && panelRef.current) {
+        const list = Array.from(
+          panelRef.current.querySelectorAll('input:not([disabled]), button:not([disabled])')
+        );
+        if (!list.length) return;
+        const first = list[0];
+        const last = list[list.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener('keydown', onKey);
     return () => {
+      cancelled = true;
+      window.clearTimeout(focusTimer);
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
       prev?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   const quick = useMemo(() => ([
     { id: 'q-projects', type: 'Page', title: 'Browse All Projects', sub: 'Filter by AI/ML, Web, IoT, Mobile', to: '/projects' },
@@ -113,7 +138,7 @@ export function CommandPalette({ open, onClose }) {
 
   return (
     <div className="palette-bg" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="palette" role="dialog" aria-modal="true" aria-label="Global search">
+      <div ref={panelRef} className="palette" role="dialog" aria-modal="true" aria-label="Global search">
         <div className="palette-input-row">
           <Icons.Search size={18} />
           <input

@@ -30,11 +30,19 @@ export default function Feedback() {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (busy || !validate()) return;
     setBusy(true);
     setStatus({ type: '', text: '' });
     try {
-      await api('/feedback', { method: 'POST', body: { ...form, rating: Number(form.rating) } });
+      await api('/feedback', {
+        method: 'POST',
+        body: {
+          name: form.name.trim(),
+          batch: form.batch.trim(),
+          rating: Number(form.rating),
+          message: form.message.trim(),
+        },
+      });
       setStatus({ type: 'ok', text: 'Thank you! Your feedback has been submitted and will appear once approved by faculty.' });
       toast('Feedback submitted!', 'ok');
       setForm({ name: '', batch: '', rating: 5, message: '' });

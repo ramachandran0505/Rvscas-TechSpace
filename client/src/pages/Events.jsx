@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useFetch, fmtDate } from '../api';
-import { Empty, Loader, PageHero, safeUrl } from '../components/Common';
+import { Empty, Loader, PageHero, safeUrl, Thumb } from '../components/Common';
 import { Icons } from '../components/Icons';
 import { Seo } from '../components/Seo';
 
@@ -56,11 +56,19 @@ function NextEventCountdown({ event }) {
   );
 }
 
+function parseEventTime(dateVal) {
+  if (!dateVal) return NaN;
+  const t = new Date(dateVal).getTime();
+  return Number.isFinite(t) ? t : NaN;
+}
+
 function EventCard({ e, upcoming }) {
-  const d = new Date(e.date);
-  const validDate = Number.isFinite(d.getTime());
+  const time = parseEventTime(e.date);
+  const validDate = Number.isFinite(time);
+  const d = validDate ? new Date(time) : null;
   return (
     <article className="card hover">
+      {e.image && <Thumb src={e.image} alt={e.title} />}
       <div className="body">
         <div className="row nowrap" style={{ alignItems: 'flex-start' }}>
           <div className="date-badge" aria-label={validDate ? fmtDate(e.date) : 'Date TBA'}>
@@ -99,24 +107,42 @@ export default function Events() {
   const { data, loading, error, reload } = useFetch('/events');
   const [typeFilter, setTypeFilter] = useState('All');
 
-  const todayMs = useMemo(() => new Date(new Date().toDateString()).getTime(), []);
+  const todayMs = useMemo(() => {
+    const now = new Date();
+    return Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  }, []);
   const filtered = useMemo(
     () => (data || []).filter((e) => typeFilter === 'All' || e.type === typeFilter),
     [data, typeFilter]
   );
   const upcoming = useMemo(
-    () => filtered.filter((e) => new Date(e.date).getTime() >= todayMs).sort((a, b) => new Date(a.date) - new Date(b.date)),
+    () =>
+      filtered
+        .filter((e) => {
+          const t = parseEventTime(e.date);
+          return Number.isFinite(t) && t >= todayMs;
+        })
+        .sort((a, b) => parseEventTime(a.date) - parseEventTime(b.date)),
     [filtered, todayMs]
   );
   const past = useMemo(
-    () => filtered.filter((e) => new Date(e.date).getTime() < todayMs).sort((a, b) => new Date(b.date) - new Date(a.date)),
+    () =>
+      filtered
+        .filter((e) => {
+          const t = parseEventTime(e.date);
+          return !Number.isFinite(t) || t < todayMs;
+        })
+        .sort((a, b) => (parseEventTime(b.date) || 0) - (parseEventTime(a.date) || 0)),
     [filtered, todayMs]
   );
 
   const nextEvent = useMemo(() => {
     const allUpcoming = (data || [])
-      .filter((e) => new Date(e.date).getTime() >= todayMs)
-      .sort((a, b) => new Date(a.date) - new Date(b.date));
+      .filter((e) => {
+        const t = parseEventTime(e.date);
+        return Number.isFinite(t) && t >= todayMs;
+      })
+      .sort((a, b) => parseEventTime(a.date) - parseEventTime(b.date));
     return allUpcoming[0] || null;
   }, [data, todayMs]);
 

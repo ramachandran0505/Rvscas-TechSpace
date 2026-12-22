@@ -1,9 +1,9 @@
-const CACHE = 'techspace-v1';
+const CACHE = 'techspace-v2';
 const OFFLINE_URL = '/offline.html';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll([OFFLINE_URL, '/icon.svg', '/rvscas-logo.png', '/hero-globe.webp', '/manifest.webmanifest']))
+    caches.open(CACHE).then((cache) => cache.addAll([OFFLINE_URL, '/icon.svg', '/rvscas-logo-128.png', '/hero-globe.webp', '/manifest.webmanifest']))
   );
   self.skipWaiting();
 });

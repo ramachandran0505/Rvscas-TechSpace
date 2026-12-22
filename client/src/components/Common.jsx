@@ -118,7 +118,7 @@ export function Stars({ value = 0 }) {
   const num = Number(value) || 0;
   const full = Math.round(num);
   return (
-    <span className="stars" aria-label={`${num} out of 5 stars`}>
+    <span className="stars" role="img" aria-label={`${num} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((n) => <Icons.Star key={n} filled={n <= full} size={16} />)}
     </span>
   );
@@ -146,19 +146,28 @@ export function Avatar({ name, src }) {
   return (
     <div className="avatar" aria-hidden="true">
       {src && !failed ? (
-        <img src={src} alt={name || ''} loading="lazy" onError={() => setFailed(true)} />
+        <img src={src} alt={name || ''} width={48} height={48} loading="lazy" decoding="async" onError={() => setFailed(true)} />
       ) : letter}
     </div>
   );
 }
 
+function optimizeAppIconUrl(url) {
+  if (!url) return url;
+  if (/play-lh\.googleusercontent\.com/i.test(url)) {
+    return url.replace(/=w\d+-h\d+(-[a-z]+)?$/i, '=w128-h128-rw');
+  }
+  return url;
+}
+
 export function AppIcon({ app, i = 0 }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => { setFailed(false); }, [app?.icon]);
+  const src = optimizeAppIconUrl(app?.icon);
   return (
     <div className="app-icon-box" aria-hidden="true">
-      {app?.icon && !failed ? (
-        <img src={app.icon} alt="" loading="lazy" onError={() => setFailed(true)} />
+      {src && !failed ? (
+        <img src={src} alt="" width={60} height={60} loading="lazy" decoding="async" onError={() => setFailed(true)} />
       ) : (
         <div className={`thumb c${i % 5}`} style={{ fontSize: '1.5rem' }}>
           {(app?.name || '?')[0].toUpperCase()}

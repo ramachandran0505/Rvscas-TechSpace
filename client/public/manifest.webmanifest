@@ -9,8 +9,14 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/rvscas-logo.png",
-      "sizes": "945x945",
+      "src": "/rvscas-logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/rvscas-logo-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },

@@ -5,7 +5,7 @@ import { Seo } from '../components/Seo';
 export default function NotFound() {
   return (
     <>
-      <Seo title="Page Not Found" path="/404" description="The requested page could not be found on RVSCAS Tech Space." />
+      <Seo title="Page Not Found" path="/" noindex description="The requested page could not be found on RVSCAS Tech Space." />
       <div className="container section">
         <div className="empty-box" style={{ maxWidth: 540, marginInline: 'auto' }}>
           <div className="empty-ico"><Icons.AlertCircle size={28} /></div>

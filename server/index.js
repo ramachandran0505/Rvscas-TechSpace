@@ -39,6 +39,7 @@ app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed') return res.status(400).json({ message: 'Invalid JSON payload' });
   if (err.name === 'ValidationError') return res.status(400).json({ message: Object.values(err.errors).map((e) => e.message).join(', ') });
   if (err.name === 'CastError') return res.status(400).json({ message: 'Invalid value' });
+  if (err.code === 11000) return res.status(409).json({ message: 'Record already exists' });
   console.error(err);
   res.status(500).json({ message: 'Something went wrong' });
 });
@@ -55,7 +56,17 @@ async function start(uri) {
 }
 
 if (require.main === module) {
-  start().catch((e) => { console.error('Failed to start:', e.message); process.exit(1); });
+  start()
+    .then((server) => {
+      const shutdown = () => {
+        server.close(() => {
+          mongoose.connection.close(false).finally(() => process.exit(0));
+        });
+      };
+      process.once('SIGTERM', shutdown);
+      process.once('SIGINT', shutdown);
+    })
+    .catch((e) => { console.error('Failed to start:', e.message); process.exit(1); });
 }
 
 module.exports = { app, start };

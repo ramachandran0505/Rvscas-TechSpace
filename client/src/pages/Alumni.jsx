@@ -47,7 +47,9 @@ export default function Alumni() {
           {!items.length ? (
             <Empty title="No alumni stories yet" text="Check back soon for graduate highlights." />
           ) : (
-            <div className="grid">
+            <>
+              <h2 className="sr-only">Alumni Stories</h2>
+              <div className="grid">
               {items.map((a) => (
                 <article className="card hover" key={a._id}>
                   <div className="body">
@@ -76,7 +78,8 @@ export default function Alumni() {
                   </div>
                 </article>
               ))}
-            </div>
+              </div>
+            </>
           )}
         </Loader>
       </div>

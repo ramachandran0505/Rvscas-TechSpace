@@ -13,7 +13,7 @@ export const setToken = (t) => {
   } catch { /* storage unavailable */ }
 };
 
-export async function api(path, { method = 'GET', body, auth = false, signal } = {}) {
+export async function api(path, { method = 'GET', body, auth = false, signal, cache } = {}) {
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (auth) {
@@ -27,6 +27,7 @@ export async function api(path, { method = 'GET', body, auth = false, signal } =
       headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,
       signal,
+      cache: cache || (auth ? 'no-store' : 'default'),
     });
   } catch (err) {
     if (err?.name === 'AbortError') throw err;
@@ -55,7 +56,7 @@ export function useFetch(path, auth = false, { skip = false } = {}) {
     const ctrl = new AbortController();
     let live = true;
     setState((s) => ({ ...s, loading: true, error: null }));
-    api(path, { auth, signal: ctrl.signal })
+    api(path, { auth, signal: ctrl.signal, cache: tick > 0 || auth ? 'no-store' : 'default' })
       .then((data) => {
         if (live) setState({ data, loading: false, error: null });
       })

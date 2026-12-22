@@ -51,16 +51,26 @@ export default function SubmitIdea() {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (busy || !validate()) return;
     setBusy(true);
     setMsg('');
     try {
+      const payload = {
+        ...form,
+        title: form.title.trim(),
+        problem: form.problem.trim(),
+        solution: form.solution.trim(),
+        submittedBy: form.submittedBy.trim(),
+        email: form.email.trim(),
+        batch: form.batch.trim(),
+        techStack: splitList(form.techStack),
+      };
       const res = await api('/ideas', {
         method: 'POST',
-        body: { ...form, techStack: splitList(form.techStack) },
+        body: payload,
       });
-      setCreated({ id: res.id, email: form.email.trim(), title: form.title.trim() });
-      setTrack({ id: res.id, email: form.email.trim() });
+      setCreated({ id: res.id, email: payload.email, title: payload.title });
+      setTrack({ id: res.id, email: payload.email });
       setForm(empty);
       setErrors({});
       toast('Idea submitted! Save your Idea ID.', 'ok');
@@ -83,15 +93,22 @@ export default function SubmitIdea() {
 
   const doTrack = async (e) => {
     e.preventDefault();
+    if (trackBusy) return;
     setTracked(null);
     setTrackErr('');
-    if (!track.id.trim() || !track.email.trim()) {
+    const cleanId = track.id.trim();
+    const cleanEmail = track.email.trim();
+    if (!cleanId || !cleanEmail) {
       setTrackErr('Enter both your Idea ID and the email used during submission.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setTrackErr('Enter a valid email address.');
       return;
     }
     setTrackBusy(true);
     try {
-      const data = await api(`/ideas/track/${encodeURIComponent(track.id.trim())}?email=${encodeURIComponent(track.email.trim())}`);
+      const data = await api(`/ideas/track/${encodeURIComponent(cleanId)}?email=${encodeURIComponent(cleanEmail)}`);
       setTracked(data);
     } catch (err) {
       setTrackErr(err.message);
@@ -280,7 +297,7 @@ export default function SubmitIdea() {
           <div className="panel">
             <h2>Track Your Idea</h2>
             <p className="muted">Enter your Idea ID and the email you submitted with to check current review status.</p>
-            <form onSubmit={doTrack}>
+            <form onSubmit={doTrack} noValidate>
               <div className="field">
                 <label htmlFor="ti">Idea ID</label>
                 <input
@@ -288,6 +305,8 @@ export default function SubmitIdea() {
                   required
                   placeholder="Paste your 24-character Idea ID"
                   enterKeyHint="next"
+                  aria-invalid={!!trackErr}
+                  aria-describedby={trackErr ? 'track-err' : undefined}
                   value={track.id}
                   onChange={(e) => setTrack({ ...track, id: e.target.value })}
                 />
@@ -301,6 +320,8 @@ export default function SubmitIdea() {
                   autoComplete="email"
                   enterKeyHint="search"
                   required
+                  aria-invalid={!!trackErr}
+                  aria-describedby={trackErr ? 'track-err' : undefined}
                   value={track.email}
                   onChange={(e) => setTrack({ ...track, email: e.target.value })}
                 />
@@ -311,7 +332,7 @@ export default function SubmitIdea() {
             </form>
 
             {trackErr && (
-              <div className="alert err" style={{ marginTop: 16, marginBottom: 0 }} role="alert">
+              <div id="track-err" className="alert err" style={{ marginTop: 16, marginBottom: 0 }} role="alert">
                 <Icons.AlertCircle size={18} />
                 <span>{trackErr}</span>
               </div>

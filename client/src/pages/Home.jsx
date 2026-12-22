@@ -5,6 +5,7 @@ import { AppIcon, COLLEGE, DEPT, LOCATION, Empty, Loader, Reveal, safeUrl, Stars
 import { Icons } from '../components/Icons';
 import RotatingText from '../components/RotatingText';
 import { Seo } from '../components/Seo';
+import { BetaAnnouncementCard } from '../components/BetaAnnouncement';
 
 const HERO_PHRASES = [
   'Real-World Solutions',
@@ -226,14 +227,17 @@ export default function Home() {
               width={1024}
               height={764}
               decoding="async"
+              fetchpriority="high"
             />
           </div>
         </div>
       </section>
 
+      <BetaAnnouncementCard />
+
       <div className="metrics-band">
         <div className="container">
-          <nav className="stats-pillars" aria-label="Portal statistics" aria-live="polite">
+          <nav className="stats-pillars" aria-label="Portal statistics">
             {[
               ['projects', 'Projects', Icons.Folder, '/projects', false],
               ['apps', 'Published Apps', Icons.Smartphone, '/apps', true],

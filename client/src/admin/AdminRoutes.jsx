@@ -19,14 +19,20 @@ function Login({ onLogin, expired }) {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!form.email.trim() || !form.password) {
+    if (busy) return;
+    const cleanEmail = form.email.trim();
+    if (!cleanEmail || !form.password) {
       setErr('Please enter both your email and password.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setErr('Please enter a valid email address.');
       return;
     }
     setBusy(true);
     setErr('');
     try {
-      const res = await api('/auth/login', { method: 'POST', body: form });
+      const res = await api('/auth/login', { method: 'POST', body: { email: cleanEmail, password: form.password } });
       setToken(res.token);
       toast('Signed in to Admin Portal', 'ok');
       onLogin();
@@ -56,7 +62,7 @@ function Login({ onLogin, expired }) {
         )}
 
         {err && (
-          <div className="alert err" role="alert">
+          <div id="login-err" className="alert err" role="alert">
             <Icons.AlertCircle size={18} />
             <span>{err}</span>
           </div>
@@ -71,6 +77,8 @@ function Login({ onLogin, expired }) {
             required
             autoComplete="username"
             enterKeyHint="next"
+            aria-invalid={!!err}
+            aria-describedby={err ? 'login-err' : undefined}
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
           />
@@ -85,6 +93,8 @@ function Login({ onLogin, expired }) {
               required
               autoComplete="current-password"
               enterKeyHint="done"
+              aria-invalid={!!err}
+              aria-describedby={err ? 'login-err' : undefined}
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
             />

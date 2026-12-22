@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { api, useFetch } from '../api';
 import { Empty, Loader, Modal, splitList } from '../components/Common';
 import { Icons, ResourceIcon } from '../components/Icons';
@@ -26,6 +26,7 @@ const toBody = (fields, form) => {
     if (fld.type === 'list') b[fld.name] = splitList(v);
     else if (fld.type === 'number') b[fld.name] = v === '' ? null : Number(v);
     else if (fld.type === 'date') b[fld.name] = v || null;
+    else if (typeof v === 'string') b[fld.name] = v.trim();
     else b[fld.name] = v;
   }
   return b;
@@ -33,6 +34,9 @@ const toBody = (fields, form) => {
 
 function Field({ fld, value, err, onChange }) {
   const id = `f-${fld.name}`;
+  const errId = `${id}-err`;
+  const hintId = `${id}-hint`;
+  const describedBy = [err ? errId : null, fld.hint ? hintId : null].filter(Boolean).join(' ') || undefined;
   const [imgErr, setImgErr] = useState(false);
 
   if (fld.type === 'checkbox') {
@@ -49,9 +53,9 @@ function Field({ fld, value, err, onChange }) {
     <div className="field">
       <label htmlFor={id}>{fld.label}{fld.required && ' *'}</label>
       {fld.type === 'textarea' ? (
-        <textarea id={id} required={fld.required} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!err} />
+        <textarea id={id} required={fld.required} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!err} aria-describedby={describedBy} />
       ) : fld.type === 'select' ? (
-        <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>{fld.options.map((o) => <option key={o} value={o}>{o}</option>)}</select>
+        <select id={id} value={value} onChange={(e) => onChange(e.target.value)} aria-describedby={describedBy}>{fld.options.map((o) => <option key={o} value={o}>{o}</option>)}</select>
       ) : (
         <input
           id={id}
@@ -63,13 +67,14 @@ function Field({ fld, value, err, onChange }) {
           max={fld.max}
           value={value}
           aria-invalid={!!err}
+          aria-describedby={describedBy}
           onChange={(e) => { setImgErr(false); onChange(e.target.value); }}
         />
       )}
-      {err && <div className="field-err">{err}</div>}
-      {fld.hint && <div className="hint">{fld.hint}</div>}
+      {err && <div id={errId} className="field-err">{err}</div>}
+      {fld.hint && <div id={hintId} className="hint">{fld.hint}</div>}
       {fld.previewImage && value && !imgErr && (
-        <img src={value} alt="Preview" className="img-preview" onError={() => setImgErr(true)} />
+        <img src={value} alt={`${fld.label} preview`} className="img-preview" onError={() => setImgErr(true)} />
       )}
     </div>
   );
@@ -122,8 +127,14 @@ export default function ResourceManager({ cfg }) {
         else if (f.min !== undefined && n < f.min) next[f.name] = `${f.label} must be at least ${f.min}.`;
         else if (f.max !== undefined && n > f.max) next[f.name] = `${f.label} must be at most ${f.max}.`;
       }
-      if (f.type === 'url' && form[f.name] && !/^(https?:\/\/|\/)/i.test(String(form[f.name]).trim())) {
-        next[f.name] = 'URL must start with http://, https://, or /';
+      if (f.type === 'url' && form[f.name] && !/^(https?:\/\/[^\s]+|\/[^\s]*)$/i.test(String(form[f.name]).trim())) {
+        next[f.name] = 'URL must start with http://, https://, or / with no spaces.';
+      }
+      if (f.type === 'email' && form[f.name] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(form[f.name]).trim())) {
+        next[f.name] = 'Enter a valid email address.';
+      }
+      if (f.type === 'tel' && form[f.name] && !/^[+\d\s()-]{6,25}$/.test(String(form[f.name]).trim())) {
+        next[f.name] = 'Enter a valid phone number.';
       }
     }
     setFieldErrors(next);
@@ -132,7 +143,7 @@ export default function ResourceManager({ cfg }) {
 
   const save = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (busy || !validate()) return;
     setBusy(true);
     setErr('');
     try {
@@ -197,6 +208,10 @@ export default function ResourceManager({ cfg }) {
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const curPage = Math.min(page, totalPages);
+
+  useEffect(() => {
+    if (page > totalPages) setPage(totalPages);
+  }, [page, totalPages]);
   const pageRows = filtered.slice((curPage - 1) * PAGE_SIZE, curPage * PAGE_SIZE);
 
   const groupedFields = useMemo(() => {
@@ -259,7 +274,7 @@ export default function ResourceManager({ cfg }) {
                     {cfg.columns.map((c) => {
                       const cc = col(c);
                       return (
-                        <th key={cc.key}>
+                        <th key={cc.key} aria-sort={sortBy.key === cc.key ? (sortBy.dir === 1 ? 'ascending' : 'descending') : 'none'}>
                           <button type="button" className="sort-btn" onClick={() => setSortBy((s) => (s.key === cc.key ? { key: cc.key, dir: -s.dir } : { key: cc.key, dir: 1 }))}>
                             {cc.label}
                           </button>
@@ -272,7 +287,7 @@ export default function ResourceManager({ cfg }) {
                 <tbody>
                   {pageRows.map((d) => (
                     <tr key={d._id}>
-                      <td data-label="Select"><input type="checkbox" aria-label="Select row" checked={selectedIds.includes(d._id)} onChange={() => toggleRow(d._id)} /></td>
+                      <td data-label="Select"><input type="checkbox" aria-label={`Select ${d.title || d.name || 'item'}`} checked={selectedIds.includes(d._id)} onChange={() => toggleRow(d._id)} /></td>
                       {cfg.columns.map((c) => {
                         const cc = col(c);
                         const v = d[cc.key];

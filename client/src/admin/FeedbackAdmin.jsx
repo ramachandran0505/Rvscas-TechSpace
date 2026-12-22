@@ -10,6 +10,7 @@ export default function FeedbackAdmin() {
   const [filter, setFilter] = useState('all');
   const [q, setQ] = useState('');
   const [selectedIds, setSelectedIds] = useState([]);
+  const [busy, setBusy] = useState(false);
 
   const rows = useMemo(() => {
     const term = q.trim().toLowerCase();
@@ -22,6 +23,8 @@ export default function FeedbackAdmin() {
   }, [data, filter, q]);
 
   const act = async (fn, successMsg) => {
+    if (busy) return;
+    setBusy(true);
     try {
       await fn();
       toast(successMsg, 'ok');
@@ -29,6 +32,7 @@ export default function FeedbackAdmin() {
     } catch (e) {
       toast(e.message, 'err');
     }
+    setBusy(false);
   };
 
   const setApproved = (f, approved) =>
@@ -75,8 +79,8 @@ export default function FeedbackAdmin() {
         </div>
         {selectedIds.length > 0 && (
           <div className="row">
-            <button type="button" className="btn small" onClick={bulkApprove}>Approve ({selectedIds.length})</button>
-            <button type="button" className="btn small danger" onClick={bulkDelete}><Icons.Trash size={15} /> Delete ({selectedIds.length})</button>
+            <button type="button" className="btn small" disabled={busy} onClick={bulkApprove}>Approve ({selectedIds.length})</button>
+            <button type="button" className="btn small danger" disabled={busy} onClick={bulkDelete}><Icons.Trash size={15} /> Delete ({selectedIds.length})</button>
           </div>
         )}
       </div>
@@ -120,10 +124,10 @@ export default function FeedbackAdmin() {
                     <td data-label="Status"><span className={`tag ${f.approved ? 'ok' : 'amber'}`}>{f.approved ? 'Published' : 'Pending'}</span></td>
                     <td data-label="Actions">
                       <div className="row" style={{ gap: 6 }}>
-                        <button type="button" className="btn small" onClick={() => setApproved(f, !f.approved)}>
+                        <button type="button" className="btn small" disabled={busy} onClick={() => setApproved(f, !f.approved)}>
                           {f.approved ? 'Hide' : 'Approve'}
                         </button>
-                        <button type="button" className="btn small danger" onClick={() => remove(f)}>Delete</button>
+                        <button type="button" className="btn small danger" disabled={busy} onClick={() => remove(f)}>Delete</button>
                       </div>
                     </td>
                   </tr>

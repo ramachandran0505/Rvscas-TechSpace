@@ -21,7 +21,9 @@ export default function Apps() {
           {!data?.length ? (
             <Empty title="No apps published yet" text="Student mobile apps will appear here once published." />
           ) : (
-            <div className="grid">
+            <>
+              <h2 className="sr-only">Published Applications</h2>
+              <div className="grid">
               {data.map((a, i) => (
                 <article className="card hover" key={a._id}>
                   <div className="body">
@@ -58,7 +60,8 @@ export default function Apps() {
                   </div>
                 </article>
               ))}
-            </div>
+              </div>
+            </>
           )}
         </Loader>
       </div>
