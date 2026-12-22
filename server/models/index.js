@@ -60,7 +60,22 @@ const appSchema = new Schema({
 appSchema.index({ createdAt: -1 });
 const App = model('App', appSchema);
 
+const MonthlyProject = model('MonthlyProject', new Schema({
+  _id: String, // YYYY-MM in India
+  project: { type: Schema.Types.ObjectId, ref: 'Project', required: true },
+  reason: { type: String, required: true, maxlength: 240, trim: true },
+}, opts));
+
 const eventSchema = new Schema({
+  capacity: { type: Number, min: 1, max: 2000, validate: v => v == null || Number.isInteger(v) },
+  deadline: { type: String, default: '' },
+  closesAt: Date,
+  registered: { type: Number, default: 0 },
+  participants: {
+    type: [new Schema({ name: String, email: String, joinedAt: Date }, { _id: false })],
+    select: false,
+    default: undefined,
+  },
   startTime: { type: String, match: /^(?:[01]\d|2[0-3]):[0-5]\d$/ },
   endTime: { type: String, match: /^(?:[01]\d|2[0-3]):[0-5]\d$/ },
   title: { type: String, required: true, trim: true, maxlength: 160 },
@@ -71,6 +86,26 @@ const eventSchema = new Schema({
   registrationUrl: safeUrlField(),
   image: safeUrlField(),
 }, opts);
+eventSchema.set('optimisticConcurrency', true);
+eventSchema.pre('validate', function () {
+  if (this.capacity == null) {
+    if (this.registered) this.invalidate('capacity', 'Keep at least one seat per existing registration.');
+    if (this.deadline) this.invalidate('deadline', 'Enter capacity or clear the deadline.');
+    this.closesAt = undefined;
+    return;
+  }
+  if (this.registrationUrl) this.invalidate('registrationUrl', 'Clear the external link before using internal seats.');
+  if (this.capacity < this.registered) this.invalidate('capacity', 'Capacity is below the registered count.');
+  const value = this.deadline || '';
+  const cutoff = Date.parse(value + ':00+05:30');
+  const day = this.date?.toISOString().slice(0,10);
+  const latest = this.startTime ? Date.parse(day + 'T' + this.startTime + ':00+05:30')
+    : Date.parse(day + 'T00:00:00+05:30') + 86400000;
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value) || !Number.isFinite(cutoff) ||
+      new Date(cutoff + 330 * 60000).toISOString().slice(0,16) !== value || cutoff > latest) {
+    this.invalidate('deadline', 'Choose an IST deadline no later than the event start or the end of its date.');
+  } else this.closesAt = new Date(cutoff);
+});
 eventSchema.index({ date: -1 });
 const Event = model('Event', eventSchema);
 
@@ -153,4 +188,4 @@ const suggestionSchema = new Schema({
 suggestionSchema.index({ createdAt: -1 });
 const WebsiteSuggestion = model('WebsiteSuggestion', suggestionSchema);
 
-module.exports = { WebsiteSuggestion, Project, App, Event, Achievement, Faculty, Alumni, Idea, Feedback, Admin };
+module.exports = { MonthlyProject, WebsiteSuggestion, Project, App, Event, Achievement, Faculty, Alumni, Idea, Feedback, Admin };

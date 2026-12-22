@@ -63,6 +63,8 @@ export const RESOURCES = [
       { name: 'startTime', label: 'Start (IST, optional)', type: 'time', group: 'Schedule & Venue' },
       { name: 'endTime', label: 'End (IST, same day)', type: 'time', group: 'Schedule & Venue' },
       { name: 'venue', label: 'Venue', group: 'Schedule & Venue' },
+      { name: 'capacity', label: 'Internal seats', type: 'number', min:1, max:2000, step:1, hint: 'Leave empty for an external registration link. Deleting an event deletes its roster.', group: 'Registration' },
+      { name: 'deadline', label: 'Registration deadline (IST)', type: 'datetime-local', hint: 'Required with internal seats. Set no later than the event start.', group: 'Registration' },
       { name: 'registrationUrl', label: 'Registration URL', type: 'url', group: 'Media & Links' },
       { name: 'image', label: 'Banner Image URL', type: 'url', previewImage: true, group: 'Media & Links' },
     ],

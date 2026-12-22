@@ -1,0 +1,13 @@
+.monthly-pick {
+  display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  gap:clamp(18px,4vw,60px); align-items:center;
+  background:radial-gradient(ellipse at top left,#932021,transparent 65%),#430507;
+  border-radius:20px; padding:clamp(20px,4vw,52px);
+  margin-block-start:clamp(24px,4vw,56px); color:white; overflow-wrap:anywhere;
+}
+.monthly-kicker {display:flex;align-items:center;gap:10px;color:#ffda7a;font-weight:750;font-size:.93rem}
+.monthly-kicker svg {flex:none}
+.monthly-pick h2 {font-size:clamp(1.6rem,3vw,2.8rem);line-height:1.14;margin:16px 0;color:white}
+.monthly-pick p {margin:6px 0 12px; color:#fff2ea}
+.monthly-pick .btn {margin-top:18px}
+@media(max-width:760px){.monthly-pick{grid-template-columns:minmax(0,1fr)}}

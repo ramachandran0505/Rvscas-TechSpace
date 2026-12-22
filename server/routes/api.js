@@ -74,7 +74,7 @@ const content = {
   events: {
     model: M.Event,
     sort: { date: -1 },
-    fields: ['title', 'description', 'type', 'date', 'startTime', 'endTime', 'venue', 'registrationUrl', 'image'],
+    fields: ['title', 'description', 'type', 'date', 'startTime', 'endTime', 'capacity', 'deadline', 'venue', 'registrationUrl', 'image'],
   },
   achievements: {
     model: M.Achievement,
@@ -124,6 +124,17 @@ for (const [path, { model, sort, fields }] of Object.entries(content)) {
   }));
 
   router.put(`/${path}/:id`, requireAdmin, wrap(async (req, res) => {
+    if (path === 'events') {
+      const event = await model.findById(req.params.id);
+      if (!event) return res.status(404).json({ message: 'Event not found' });
+      event.set(pick(req.body, fields));
+      try { await event.save(); }
+      catch (err) {
+        if (err.name !== 'VersionError') throw err;
+        return res.status(409).json({ message: 'Event changed. Refresh and try again.' });
+      }
+      return res.json(event);
+    }
     const doc = await model.findByIdAndUpdate(req.params.id, pick(req.body, fields), { new: true, runValidators: true });
     if (!doc) return res.status(404).json({ message: 'Not found' });
     res.json(doc);
@@ -239,20 +250,24 @@ router.delete('/feedback/:id', requireAdmin, wrap(async (req, res) => {
   res.json({ ok: true });
 }));
 
+const campus = require('./campus');
+campus.install(router, wrap, submitLimiter);
+
 // ---------- Stats ----------
 router.get('/stats', publicCache, wrap(async (req, res) => {
-  const [projects, apps, awards, events, faculty, alumni] = await Promise.all([
+  const [projects, apps, awards, events, faculty, alumni, spotlight] = await Promise.all([
     M.Project.countDocuments(), M.App.countDocuments(), M.Achievement.countDocuments(),
-    M.Event.countDocuments(), M.Faculty.countDocuments(), M.Alumni.countDocuments(),
+    M.Event.countDocuments(), M.Faculty.countDocuments(), M.Alumni.countDocuments(), campus.spotlight(),
   ]);
-  res.json({ projects, apps, awards, events, faculty, alumni });
+  res.json({ projects, apps, awards, events, faculty, alumni, spotlight });
 }));
 
 router.get('/admin/stats', requireAdmin, wrap(async (req, res) => {
-  const [projects, apps, ideas, pendingIdeas, feedback, pendingFeedback, awards, events] = await Promise.all([
+  const [projects, apps, ideas, pendingIdeas, feedback, pendingFeedback, awards, events, attendance] = await Promise.all([
     M.Project.countDocuments(), M.App.countDocuments(), M.Idea.countDocuments(),
     M.Idea.countDocuments({ status: 'Submitted' }), M.Feedback.countDocuments(),
     M.Feedback.countDocuments({ approved: false }), M.Achievement.countDocuments(), M.Event.countDocuments(),
+    M.Event.aggregate([{ $group: { _id: null, total: { $sum: '$registered' } } }]),
   ]);
   const byCategory = await M.Project.aggregate([{ $group: { _id: '$category', count: { $sum: 1 } } }, { $sort: { count: -1 } }]);
   const byStatus = await M.Idea.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]);
@@ -264,7 +279,7 @@ router.get('/admin/stats', requireAdmin, wrap(async (req, res) => {
     { $match: { createdAt: { $gte: since } } },
     { $group: { _id: { y: { $year: '$createdAt' }, m: { $month: '$createdAt' } }, count: { $sum: 1 } } },
   ]);
-  res.json({ projects, apps, ideas, pendingIdeas, feedback, pendingFeedback, awards, events, byCategory, byStatus, monthly });
+  res.json({ projects, apps, ideas, pendingIdeas, feedback, pendingFeedback, awards, events, registrations: attendance[0]?.total || 0, byCategory, byStatus, monthly });
 }));
 
 module.exports = router;

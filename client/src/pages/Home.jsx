@@ -1,3 +1,4 @@
+import { MonthlySpotlight } from '../components/MonthlySpotlight';
 import CampusUpdates from '../components/CampusUpdates';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -308,6 +309,7 @@ export default function Home() {
         </div>
       </div>
 
+      <MonthlySpotlight choice={s?.spotlight} />
       <section className="section home-projects">
         <div className="container">
           <Reveal>

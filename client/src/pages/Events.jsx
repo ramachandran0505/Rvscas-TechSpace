@@ -1,3 +1,4 @@
+import Registration from '../components/Registration';
 import { start, finish, timed, calendarRange } from '../schedule';
 import { useEffect, useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
@@ -78,6 +79,7 @@ function EventCard({ e, upcoming }) {
             )}
           </div>
         </div>
+        {e.capacity > 0 && upcoming && <Registration event={e} />}
         {e.description && <p>{e.description}</p>}
         <div className="row" style={{ marginTop: 'auto', paddingTop: 6 }}>
           {safeUrl(e.registrationUrl) && upcoming && (

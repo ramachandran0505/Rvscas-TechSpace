@@ -25,7 +25,7 @@ export default function Privacy() {
           <section>
             <h2>Idea & Feedback Submissions</h2>
             <p className="muted">
-              Idea submissions are stored for faculty review, mentoring and tracking. Approved department reviews display your name, batch, rating and comments publicly. Website suggestions are stored separately for site administrators and never appear in public reviews.
+              Idea submissions are stored for faculty review, mentoring and tracking. Approved department reviews display your name, batch, rating and comments publicly. When you reserve a seat, the event roster stores your name and email for administrators. Deleting the event removes its roster. Website suggestions are stored separately for site administrators and never appear in public reviews.
             </p>
           </section>
           <section>

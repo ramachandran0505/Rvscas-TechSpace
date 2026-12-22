@@ -1,3 +1,4 @@
+import CampusAdmin from './CampusAdmin';
 import { useEffect, useRef, useState } from 'react';
 import { Routes, Route, NavLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { api, getToken, setToken } from '../api';
@@ -128,6 +129,7 @@ function AdminMenuLinks({ onNavigate, onLogout }) {
           <ResourceIcon name={r.icon} size={18} /> {r.title}
         </NavLink>
       ))}
+      <NavLink to="/admin/campus" onClick={onNavigate}><Icons.Trophy size={18} /> Awards & seats</NavLink>
       <NavLink to="/admin/suggestions" onClick={onNavigate}><Icons.MessageSquare size={18} /> Website suggestions</NavLink>
       <NavLink to="/admin/feedback" onClick={onNavigate}><Icons.MessageSquare size={18} /> Feedback</NavLink>
       <button type="button" className="side-link" onClick={onLogout}>
@@ -254,6 +256,7 @@ export default function AdminRoutes() {
         <Routes>
           <Route index element={<Dashboard />} />
           <Route path="ideas" element={<IdeasAdmin />} />
+          <Route path="campus" element={<CampusAdmin />} />
           <Route path="suggestions" element={<Suggestions />} />
           <Route path="feedback" element={<FeedbackAdmin />} />
           {RESOURCES.map((r) => <Route key={r.path} path={r.path} element={<ResourceManager key={r.path} cfg={r} />} />)}

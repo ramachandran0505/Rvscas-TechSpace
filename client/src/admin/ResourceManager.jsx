@@ -141,6 +141,12 @@ export default function ResourceManager({ cfg }) {
       if (!form.startTime) next.startTime = 'Enter the start time.';
       if (!form.endTime || form.endTime <= form.startTime) next.endTime = 'Choose a later time on the same day.';
     }
+    if (cfg.path === 'events') {
+      if (form.capacity && form.registrationUrl) next.registrationUrl = 'Choose an external link or internal seats.';
+      if (form.capacity && !form.deadline) next.deadline = 'Enter a deadline in IST.';
+      if (!form.capacity && form.deadline) next.capacity = 'Enter seat capacity.';
+      if (form.capacity && !Number.isInteger(Number(form.capacity))) next.capacity = 'Enter a whole number.';
+    }
     setFieldErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -168,7 +174,7 @@ export default function ResourceManager({ cfg }) {
   };
 
   const remove = async (doc) => {
-    const ok = await confirm({ title: 'Delete item', message: 'Delete this item permanently?', confirmLabel: 'Delete' });
+    const ok = await confirm({ title: 'Delete item', message: cfg.path === 'events' ? 'Permanently delete this event and its participant list?' : 'Delete this item permanently?', confirmLabel: 'Delete' });
     if (!ok) return;
     try {
       await api(`/${cfg.path}/${doc._id}`, { method: 'DELETE', auth: true });
@@ -182,7 +188,7 @@ export default function ResourceManager({ cfg }) {
 
   const bulkDelete = async () => {
     if (!selectedIds.length) return;
-    const ok = await confirm({ title: 'Delete selected items', message: `Delete ${selectedIds.length} selected items permanently?`, confirmLabel: 'Delete all' });
+    const ok = await confirm({ title: 'Delete selected items', message: `Delete ${selectedIds.length} selected items permanently?${cfg.path === "events" ? " Participant lists will also be deleted." : ""}`, confirmLabel: 'Delete all' });
     if (!ok) return;
     try {
       await Promise.all(selectedIds.map((id) => api(`/${cfg.path}/${id}`, { method: 'DELETE', auth: true })));

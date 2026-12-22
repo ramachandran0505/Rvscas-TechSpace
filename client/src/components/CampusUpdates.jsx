@@ -48,6 +48,9 @@ export default function CampusUpdates() {
               <div>
                 <h3>{e.title}</h3>
                 <p>{timed(e) ? e.startTime + '–' + e.endTime + ' IST' : 'Time to be announced'}{e.venue && ' · ' + e.venue}</p>
+                {e.capacity > 0 && <Link className="campus-register" to="/events">
+                  {e.registered >= e.capacity ? 'Fully booked' : Date.parse(e.closesAt) <= now ? 'Registration closed' : 'Registration details →'}
+                </Link>}
                 {safeUrl(e.registrationUrl) && start(e) > now &&
                   <a className="campus-register" href={safeUrl(e.registrationUrl)} target="_blank" rel="noopener noreferrer"
                     aria-label={'Register for ' + e.title + ' (opens in new tab)'}>Register ↗</a>}

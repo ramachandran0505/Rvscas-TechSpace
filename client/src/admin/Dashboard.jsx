@@ -104,6 +104,7 @@ export default function Dashboard() {
           <p className="muted" style={{ margin: 0 }}>Department of MCA innovation portal overview</p>
         </div>
         <div className="row">
+          <Link to="/admin/campus" className="btn small amber"><Icons.Trophy size={16} /> Monthly project & registrations</Link>
           <Link to="/admin/projects" className="btn small"><Icons.Plus size={15} /> Manage Projects</Link>
           <Link to="/admin/events" className="btn small secondary"><Icons.Calendar size={15} /> Events</Link>
           <Link to="/admin/ideas" className="btn small amber"><Icons.Lightbulb size={15} /> Review Ideas</Link>
@@ -114,6 +115,7 @@ export default function Dashboard() {
         {s && (
           <>
             <div className="kpis">
+              <Link className="kpi" to="/admin/campus" style={{color:'inherit'}}><b>{s.registrations ?? '–'}</b><small>Event registrations →</small></Link>
               <div className="kpi"><b>{s.projects}</b><small>Total Projects</small></div>
               <div className="kpi"><b>{s.apps}</b><small>Published Apps</small></div>
               <div className="kpi"><b>{s.ideas}</b><small>Ideas Received</small></div>
