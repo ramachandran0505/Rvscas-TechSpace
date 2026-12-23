@@ -11,6 +11,8 @@ const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const Apps = lazy(() => import('./pages/Apps'));
 const Events = lazy(() => import('./pages/Events'));
 const Achievements = lazy(() => import('./pages/Achievements'));
+const LearningHub = lazy(() => import('./pages/LearningHub'));
+const Journey = lazy(() => import('./pages/Journey'));
 const Students = lazy(() => import('./pages/Students'));
 const Faculty = lazy(() => import('./pages/Faculty'));
 const Alumni = lazy(() => import('./pages/Alumni'));
@@ -55,6 +57,8 @@ export default function App() {
               <Route path="/apps" element={<Apps />} />
               <Route path="/events" element={<Events />} />
               <Route path="/achievements" element={<Achievements />} />
+              <Route path="/learning" element={<LearningHub />} />
+              <Route path="/journey" element={<Journey />} />
               <Route path="/students" element={<Students />} />
               <Route path="/students/:slug" element={<Students />} />
               <Route path="/faculty" element={<Faculty />} />

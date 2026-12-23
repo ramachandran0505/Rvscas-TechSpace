@@ -61,6 +61,7 @@ router.post('/auth/login', loginLimiter, wrap(async (req, res) => {
 
 // ---------- Generic content CRUD (public read, admin write) ----------
 const content = {
+  ...require('../models/learning'),
   projects: {
     model: M.Project,
     sort: { featured: -1, createdAt: -1 },
@@ -93,9 +94,15 @@ const content = {
   },
 };
 
-for (const [path, { model, sort, fields }] of Object.entries(content)) {
+for (const [path, { model, sort, fields, moderated }] of Object.entries(content)) {
+  if (moderated) {
+    router.get(`/admin/${path}`, requireAdmin, wrap(async (req, res) => {
+      res.set('Cache-Control', 'private, no-store');
+      res.json(await model.find().sort(sort).lean());
+    }));
+  }
   router.get(`/${path}`, publicCache, wrap(async (req, res) => {
-    const filter = {};
+    const filter = moderated ? { published: true } : {};
     if (path === 'projects') {
       const { category, batch, type, q, featured } = req.query;
       if (category && category !== 'All') filter.category = String(category);
@@ -114,7 +121,7 @@ for (const [path, { model, sort, fields }] of Object.entries(content)) {
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(404).json({ message: 'Not found' });
     }
-    const doc = await model.findById(req.params.id).lean();
+    const doc = await model.findOne({ _id: req.params.id, ...(moderated ? {published:true} : {}) }).lean();
     if (!doc) return res.status(404).json({ message: 'Not found' });
     res.json(doc);
   }));

@@ -437,8 +437,12 @@ export default function Home() {
                 <span className="section-overline">MCA community</span>
                 <h2 className="section-title">Explore the department</h2>
                 <p className="section-sub">
-                  Find a mentor, meet our alumni or share your experience.
+                  Explore student portfolios, meet mentors and find resources for your next project.
                 </p>
+              </div>
+              <div className="row">
+                <Link to="/learning" className="btn"><Icons.GraduationCap size={18} /> Learning Hub</Link>
+                <Link to="/journey" className="btn secondary">Department Journey <Icons.ArrowRight size={16} /></Link>
               </div>
             </div>
             <div className="quick-grid">

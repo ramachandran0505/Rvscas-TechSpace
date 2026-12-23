@@ -82,7 +82,7 @@ function Field({ fld, value, err, onChange }) {
 
 export default function ResourceManager({ cfg }) {
   const { toast, confirm } = useToast();
-  const { data, loading, error, reload } = useFetch(`/${cfg.path}`);
+  const { data, loading, error, reload } = useFetch(cfg.moderated ? `/admin/${cfg.path}` : `/${cfg.path}`, !!cfg.moderated);
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState({});
   const [initialForm, setInitialForm] = useState({});
@@ -126,6 +126,12 @@ export default function ResourceManager({ cfg }) {
         if (!Number.isFinite(n)) next[f.name] = `${f.label} must be a valid number.`;
         else if (f.min !== undefined && n < f.min) next[f.name] = `${f.label} must be at least ${f.min}.`;
         else if (f.max !== undefined && n > f.max) next[f.name] = `${f.label} must be at most ${f.max}.`;
+      }
+      if (cfg.moderated && f.type === 'url' && form[f.name]) {
+        try {
+          const url = new URL(form[f.name].trim());
+          if (url.protocol !== 'https:' || url.username || url.password) next[f.name] = 'Use a public HTTPS link.';
+        } catch { next[f.name] = 'Enter a valid HTTPS link.'; }
       }
       if (f.type === 'url' && form[f.name] && !/^(https?:\/\/[^\s]+|\/[^\s]*)$/i.test(String(form[f.name]).trim())) {
         next[f.name] = 'URL must start with http://, https://, or / with no spaces.';

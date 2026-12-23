@@ -19,7 +19,7 @@ export default function Privacy() {
           <section>
             <h2>Cookie-Free Portal</h2>
             <p className="muted">
-              RVSCAS Tech Space does not use advertising trackers, third-party analytics cookies, or behavioral profiling. Only essential browser local storage is used on your device to remember your dark/light theme preference and, for staff only, an encrypted admin session token.
+              RVSCAS Tech Space does not use advertising trackers, third-party analytics cookies, or behavioral profiling. Your browser stores your theme preference and any Learning Hub bookmarks you save on this device. Staff sign-in also uses a session token. Clearing browser storage removes these preferences and bookmarks.
             </p>
           </section>
           <section>

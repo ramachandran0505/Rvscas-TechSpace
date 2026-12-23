@@ -1,7 +1,30 @@
 // Field configs that drive the generic admin CRUD screens.
 const CATS = ['Web', 'Mobile', 'AI/ML', 'IoT', 'Cloud', 'Cybersecurity', 'Data Science', 'Blockchain', 'Other'];
 
+const visibility = {key:'published', label:'Status', fmt: v => v ? 'Published' : 'Draft'};
+const publish = {name:'published',label:'Reviewed and approved for public viewing',type:'checkbox',group:'Visibility'};
+const intro = [
+  {name:'title',label:'Title',required:true},
+  {name:'description',label:'Description',type:'textarea',required:true,hint:'Up to 800 characters.'},
+];
 export const RESOURCES = [
+  {
+    path:'learning',title:'Learning Hub',icon:'graduation',moderated:true,
+    columns:['title','category','level',visibility],
+    fields:[...intro,
+      {name:'category',label:'Topic',type:'select',options:['Frontend','Backend','Databases','Mobile','Cloud','Placement','Certifications','Other']},
+      {name:'level',label:'Level',type:'select',options:['Beginner','Intermediate','Advanced','All levels']},
+      {name:'format',label:'Format',type:'select',options:['Guide','Video','Course','Practice','Documentation','Other']},
+      {name:'link',label:'Resource URL',type:'url',required:true,placeholder:'https://'},publish],
+  },
+  {
+    path:'journey',title:'Department Journey',icon:'calendar',moderated:true,
+    columns:['title',{key:'date',fmt:v=>v?.slice(0,10)},'category',visibility],
+    fields:[...intro,
+      {name:'date',label:'Milestone date',type:'date',required:true},
+      {name:'category',label:'Category',type:'select',options:['Department','Workshop','App launch','Research','Competition','Other']},
+      {name:'link',label:'Related link (optional)',type:'url',placeholder:'https://'},publish],
+  },
   {
     path: 'projects',
     title: 'Projects',

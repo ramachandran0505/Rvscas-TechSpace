@@ -15,6 +15,8 @@ const NAV_ITEMS = [
   { to: '/achievements', label: 'Achievements', Icon: Icons.Trophy, nav: true, group: 'Explore', footerLabel: 'Achievements' },
   { to: '/submit-idea', label: 'Submit Idea', Icon: Icons.Lightbulb, nav: true, cta: true, group: 'Explore', footerLabel: 'Submit / Track Idea' },
   { to: '/apps', label: 'Play Store Apps', Icon: Icons.Smartphone, group: 'Explore', footerLabel: 'Google Play Apps' },
+  { to: '/learning', label: 'Learning Hub', Icon: Icons.GraduationCap, group: 'Explore', footerLabel:'Learning Hub' },
+  { to: '/journey', label: 'Department Journey', Icon: Icons.Calendar, group: 'Community', footerLabel:'Department Journey' },
   { to: '/students', label: 'Student developers', Icon: Icons.Users, group: 'Community', footerLabel: 'Student developers' },
   { to: '/faculty', label: 'Faculty Mentors', Icon: Icons.Users, group: 'Community', footerLabel: 'Faculty Mentors' },
   { to: '/alumni', label: 'Alumni Corner', Icon: Icons.GraduationCap, group: 'Community', footerLabel: 'Alumni Stories' },
