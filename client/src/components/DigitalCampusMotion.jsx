@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 
 const canHoverFine = () =>
   typeof window !== 'undefined' &&
@@ -139,14 +139,15 @@ export function WordReveal({ text, startIndex = 0 }) {
   return (
     <>
       {words.map((word, idx) => (
-        <span
-          key={`${word}-${idx}`}
-          className="word-reveal"
-          style={{ '--wi': startIndex + idx }}
-        >
-          {word}
+        <Fragment key={`${word}-${idx}`}>
+          <span
+            className="word-reveal"
+            style={{ '--wi': startIndex + idx }}
+          >
+            {word}
+          </span>
           {idx < words.length - 1 ? ' ' : ''}
-        </span>
+        </Fragment>
       ))}
     </>
   );

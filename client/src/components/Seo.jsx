@@ -22,8 +22,10 @@ export function Seo({ title, description = DEFAULT_DESC, path = '/', jsonLd, noi
     setMeta('property', 'og:title', fullTitle);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', url);
+    setMeta('property', 'og:image', `${window.location.origin}/hero-globe.webp`);
     setMeta('name', 'twitter:title', fullTitle);
     setMeta('name', 'twitter:description', description);
+    setMeta('name', 'twitter:image', `${window.location.origin}/hero-globe.webp`);
 
     let canon = document.head.querySelector('link[rel="canonical"]');
     if (!canon) {

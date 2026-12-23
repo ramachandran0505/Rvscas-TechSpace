@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Reveal } from './Common';
 import { Icons } from './Icons';
 
 export const BETA_SITE_URL = 'https://mcatechspace.in';
@@ -258,7 +257,6 @@ export function BetaAnnouncementCard() {
   return (
     <section className="beta-banner-section" aria-labelledby="beta-card-heading">
       <div className="container">
-        <Reveal>
           <div className="beta-card">
             <div className="beta-card-icon" aria-hidden="true">
               <Icons.Rocket size={26} />
@@ -297,7 +295,6 @@ export function BetaAnnouncementCard() {
               </a>
             </div>
           </div>
-        </Reveal>
       </div>
     </section>
   );

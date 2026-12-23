@@ -11,9 +11,13 @@ RVSCAS Tech Space showcases full-stack student projects, published Google Play a
 - [Published Apps](https://www.rvscasmcafsd2k25.in/apps): Android applications built and published on Google Play by MCA cohorts.
 - [Events & Hackathons](https://www.rvscasmcafsd2k25.in/events): Upcoming and past workshops, hackathons, guest lectures, and orientations.
 - [Achievements](https://www.rvscasmcafsd2k25.in/achievements): Student awards, hackathon wins, certifications, and publications.
+- [Learning Hub](https://www.rvscasmcafsd2k25.in/learning): Curated guides, courses, documentation, and placement preparation resources.
+- [Department Journey](https://www.rvscasmcafsd2k25.in/journey): Chronological timeline of Department of MCA workshops, app launches, and research milestones.
+- [Student Developers](https://www.rvscasmcafsd2k25.in/students): Published student developer portfolios, skills, and project links.
 - [Faculty Mentors](https://www.rvscasmcafsd2k25.in/faculty): Directory of Department of MCA faculty mentors and specializations.
 - [Alumni Corner](https://www.rvscasmcafsd2k25.in/alumni): Graduate stories and industry career paths.
 - [Student Feedback](https://www.rvscasmcafsd2k25.in/feedback): Verified student reviews and feedback submission form.
+- [Website Feedback](https://www.rvscasmcafsd2k25.in/website-feedback): Private portal improvement suggestions sent directly to site administrators.
 - [Submit & Track Idea](https://www.rvscasmcafsd2k25.in/submit-idea): Pitch new student project ideas and track review status by Idea ID.
 - [Contact & Campus](https://www.rvscasmcafsd2k25.in/contact): Sulur campus address, contact details, and map.
 - [Privacy & Terms](https://www.rvscasmcafsd2k25.in/privacy): Privacy policy and terms of use.

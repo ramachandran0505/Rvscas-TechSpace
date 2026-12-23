@@ -43,8 +43,8 @@ function checkSchedule(req, res, next) {
   }
   next();
 }
-router.post('/events', checkSchedule);
-router.put('/events/:id', checkSchedule);
+router.post('/events', requireAdmin, checkSchedule);
+router.put('/events/:id', requireAdmin, checkSchedule);
 
 // ---------- Auth ----------
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20, message: { message: 'Too many attempts, try later' } });
@@ -177,6 +177,7 @@ router.get('/ideas/track/:id', trackLimiter, wrap(async (req, res) => {
 }));
 
 router.get('/ideas', requireAdmin, wrap(async (req, res) => {
+  res.set('Cache-Control', 'private, no-store');
   const filter = req.query.status ? { status: String(req.query.status) } : {};
   res.json(await M.Idea.find(filter).sort({ createdAt: -1 }).limit(1000).lean());
 }));
@@ -238,6 +239,7 @@ router.post('/feedback', submitLimiter, wrap(async (req, res) => {
 }));
 
 router.get('/admin/feedback', requireAdmin, wrap(async (req, res) => {
+  res.set('Cache-Control', 'private, no-store');
   res.json(await M.Feedback.find().sort({ createdAt: -1 }).limit(1000).lean());
 }));
 

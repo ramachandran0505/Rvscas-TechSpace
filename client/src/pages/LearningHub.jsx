@@ -6,6 +6,9 @@ import { Seo } from '../components/Seo';
 import './Learning.css';
 
 const key = 'rvscas.learning.saved.v1';
+function safeHost(link) {
+  try { return new URL(link).hostname; } catch { return ''; }
+}
 function readSaved() {
   try {
     const ids = JSON.parse(localStorage.getItem(key));
@@ -71,10 +74,10 @@ export default function LearningHub() {
                 <div className="row between"><span className="tag amber">{r.category}</span><small>{r.format} · {r.level}</small></div>
                 <h2>{r.title}</h2>
                 <p>{r.description}</p>
-                <small className="muted">{new URL(r.link).hostname}</small>
+                <small className="muted">{safeHost(r.link)}</small>
                 <div className="row between">
-                  <a className="btn small" href={r.link} target="_blank" rel="noopener noreferrer" aria-label={'Open '+r.title+' in a new tab'}>Open resource <Icons.ExternalLink size={14}/></a>
-                  <button className="btn small secondary" aria-pressed={saved.has(r._id)} aria-label={'Save '+r.title} onClick={()=>toggle(r._id)}>{saved.has(r._id)?'Saved ✓':'Save'}</button>
+                  <a className="btn small" href={r.link} target="_blank" rel="noopener noreferrer" aria-label={'Open resource: '+r.title+' (opens in a new tab)'}>Open resource <Icons.ExternalLink size={14}/></a>
+                  <button className="btn small secondary" aria-pressed={saved.has(r._id)} aria-label={(saved.has(r._id)?'Saved ':'Save ')+r.title} onClick={()=>toggle(r._id)}>{saved.has(r._id)?'Saved ✓':'Save'}</button>
                 </div>
               </article>)}
             </div>

@@ -8,7 +8,8 @@ import { useToast } from '../components/Toast';
 export default function ProjectDetail() {
   const { id } = useParams();
   const { data: p, loading, error, reload } = useFetch(`/projects/${id}`);
-  const developers = useFetch('/students?project=' + encodeURIComponent(id));
+  const validObjectId = /^[0-9a-f]{24}$/i.test(id || '');
+  const developers = useFetch(validObjectId ? '/students?project=' + encodeURIComponent(id) : null, false, { skip: !validObjectId });
   const related = useFetch(p?.category ? `/projects?category=${encodeURIComponent(p.category)}` : null, false, { skip: !p?.category });
   const { toast } = useToast();
 
@@ -101,11 +102,11 @@ export default function ProjectDetail() {
                     {p.techStack?.length ? <Tags items={p.techStack} amber /> : <p className="muted">Not specified.</p>}
                   </div>
                   <div className="panel">
-                    {developers.data?.length > 0 && <div className="stack">
+                    {developers.data?.length > 0 && <div className="stack" style={{ marginBottom: 16 }}>
                       <h2>Student portfolios</h2>
                       {developers.data.map(d => <Link key={d._id} to={'/students/'+d.slug}>{d.name} · {d.batch} →</Link>)}
                     </div>}
-                    <h2>Team & Mentorship</h2>
+                    <h2>Team &amp; Mentorship</h2>
                     <p style={{ marginBottom: 8 }}>
                       <b>Team members:</b><br />
                       <span className="muted">{p.team?.length ? p.team.join(', ') : 'Individual / unlisted'}</span>

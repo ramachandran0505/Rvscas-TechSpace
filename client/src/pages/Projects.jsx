@@ -35,9 +35,11 @@ export default function Projects() {
     if (type) next.set('type', type);
     if (query) next.set('q', query);
     if (sort !== 'featured') next.set('sort', sort);
-    setSearchParams(next, { replace: true });
+    if (next.toString() !== searchParams.toString()) {
+      setSearchParams(next, { replace: true });
+    }
     setVisibleCount(PAGE_SIZE);
-  }, [category, type, query, sort, setSearchParams]);
+  }, [category, type, query, sort, searchParams, setSearchParams]);
 
   const apiParams = new URLSearchParams();
   if (category !== 'All') apiParams.set('category', category);

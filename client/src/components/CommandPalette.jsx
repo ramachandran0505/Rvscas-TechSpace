@@ -10,6 +10,7 @@ export function CommandPalette({ open, onClose }) {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const fetchedRef = useRef(false);
+  const completedRef = useRef(false);
   const [q, setQ] = useState('');
   const [idx, setIdx] = useState(0);
   const [items, setItems] = useState([]);
@@ -17,7 +18,7 @@ export function CommandPalette({ open, onClose }) {
 
   useEffect(() => {
     if (!open) return undefined;
-    let cancelled = false;
+    const ctrl = new AbortController();
     const prev = document.activeElement;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -29,12 +30,13 @@ export function CommandPalette({ open, onClose }) {
       fetchedRef.current = true;
       setLoading(true);
       Promise.all([
-        api('/projects').catch(() => []),
-        api('/apps').catch(() => []),
-        api('/events').catch(() => []),
-        api('/faculty').catch(() => []),
+        api('/projects', { signal: ctrl.signal }).catch(() => []),
+        api('/apps', { signal: ctrl.signal }).catch(() => []),
+        api('/events', { signal: ctrl.signal }).catch(() => []),
+        api('/faculty', { signal: ctrl.signal }).catch(() => []),
       ]).then(([projects, apps, events, faculty]) => {
-        if (cancelled) return;
+        if (ctrl.signal.aborted) return;
+        completedRef.current = true;
         const safe = (arr) => (Array.isArray(arr) ? arr : []);
         setItems([
           ...safe(projects).map((p) => ({
@@ -93,7 +95,8 @@ export function CommandPalette({ open, onClose }) {
     };
     document.addEventListener('keydown', onKey);
     return () => {
-      cancelled = true;
+      ctrl.abort();
+      if (!completedRef.current) fetchedRef.current = false;
       window.clearTimeout(focusTimer);
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;

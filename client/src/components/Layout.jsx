@@ -143,7 +143,6 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
               type="button"
               className="icon-btn header-search-btn"
               onClick={onOpenSearch}
-              aria-label="Open global search (Ctrl+K)"
               title="Search (Ctrl+K)"
             >
               <Icons.Search size={17} />

@@ -367,7 +367,14 @@ main#main:focus:not(:focus-visible) {
   transition: background var(--dur-fast) var(--ease);
 }
 .header-search-btn { display: none; }
-.search-trigger-label { display: none; }
+.search-trigger-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .kbd {
   display: none;
   font-size: 0.7rem;
@@ -1979,7 +1986,14 @@ tr:last-child td { border-bottom: 0; }
     overflow-y: auto;
   }
   .admin-mobile-bar { display: none; }
-  .search-trigger-label { display: inline; }
+  .search-trigger-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    display: inline;
+  }
   .kbd { display: inline-block; }
   .resp-table.faculty-table table { min-width: 0; }
 }
