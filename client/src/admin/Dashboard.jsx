@@ -104,6 +104,7 @@ export default function Dashboard() {
           <p className="muted" style={{ margin: 0 }}>Department of MCA innovation portal overview</p>
         </div>
         <div className="row">
+          <Link to="/admin/analytics" className="btn small"><Icons.BarChart size={16} /> Analytics &amp; CSV</Link>
           <Link to="/admin/campus" className="btn small amber"><Icons.Trophy size={16} /> Monthly project & registrations</Link>
           <Link to="/admin/projects" className="btn small"><Icons.Plus size={15} /> Manage Projects</Link>
           <Link to="/admin/events" className="btn small secondary"><Icons.Calendar size={15} /> Events</Link>

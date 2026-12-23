@@ -7,11 +7,14 @@ import { Icons, ResourceIcon } from '../components/Icons';
 import { Seo } from '../components/Seo';
 import { useToast } from '../components/Toast';
 import Dashboard from './Dashboard';
+import { lazy, Suspense } from 'react';
 import ResourceManager from './ResourceManager';
 import IdeasAdmin from './IdeasAdmin';
 import Suggestions from './Suggestions';
 import FeedbackAdmin from './FeedbackAdmin';
 import { RESOURCES } from './resources';
+
+const Analytics = lazy(() => import("./Analytics"));
 
 function Login({ onLogin, expired }) {
   const { toast } = useToast();
@@ -124,6 +127,7 @@ function AdminMenuLinks({ onNavigate, onLogout }) {
   return (
     <>
       <NavLink end to="/admin" onClick={onNavigate}><Icons.BarChart size={18} /> Dashboard</NavLink>
+      <NavLink to="/admin/analytics" onClick={onNavigate}><Icons.BarChart size={18} /> Analytics</NavLink>
       <NavLink to="/admin/ideas" onClick={onNavigate}><Icons.Lightbulb size={18} /> Ideas</NavLink>
       {RESOURCES.map((r) => (
         <NavLink key={r.path} to={`/admin/${r.path}`} onClick={onNavigate}>
@@ -257,6 +261,7 @@ export default function AdminRoutes() {
 
         <Routes>
           <Route index element={<Dashboard />} />
+          <Route path="analytics" element={<Suspense fallback={<p role="status">Loading analytics…</p>}><Analytics /></Suspense>} />
           <Route path="ideas" element={<IdeasAdmin />} />
           <Route path="students" element={<StudentAdmin />} />
           <Route path="campus" element={<CampusAdmin />} />

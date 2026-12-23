@@ -260,6 +260,7 @@ router.delete('/feedback/:id', requireAdmin, wrap(async (req, res) => {
 const campus = require('./campus');
 campus.install(router, wrap, submitLimiter);
 require('./students')(router, wrap);
+require('./analytics')(router, wrap);
 
 // ---------- Stats ----------
 router.get('/stats', publicCache, wrap(async (req, res) => {
@@ -271,6 +272,7 @@ router.get('/stats', publicCache, wrap(async (req, res) => {
 }));
 
 router.get('/admin/stats', requireAdmin, wrap(async (req, res) => {
+  res.set('Cache-Control', 'private, no-store');
   const [projects, apps, ideas, pendingIdeas, feedback, pendingFeedback, awards, events, attendance] = await Promise.all([
     M.Project.countDocuments(), M.App.countDocuments(), M.Idea.countDocuments(),
     M.Idea.countDocuments({ status: 'Submitted' }), M.Feedback.countDocuments(),

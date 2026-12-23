@@ -2087,7 +2087,7 @@ tr:last-child td { border-bottom: 0; }
     color: var(--amber-ink);
   }
   .palette-item:hover { background: var(--surface-2); }
-  .admin-side a:hover, .admin-side button.side-link:hover { background: var(--surface-2); text-decoration: none; }
+  .admin-side a:not(.active):hover, .admin-side button.side-link:hover { background: var(--surface-2); text-decoration: none; }
   .resp-table.faculty-table tbody tr:hover { background: rgba(124, 2, 1, 0.055); }
   :root[data-theme='dark'] .resp-table.faculty-table tbody tr:hover { background: rgba(255, 193, 7, 0.08); }
   .footer-links a:hover {
