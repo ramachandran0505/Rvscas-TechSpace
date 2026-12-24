@@ -69,7 +69,7 @@ export default function Feedback() {
       <div className="container section">
         <div className="row" style={{marginBottom:20, flexWrap:'wrap'}}>
           <button className="btn" onClick={() => document.getElementById('review-form')?.focus()}>Write a review</button>
-          <a className="btn secondary" href="/website-feedback">Private website suggestion</a>
+          <a className="btn secondary" href={import.meta.env.BASE_URL + 'website-feedback'}>Private website suggestion</a>
         </div>
         <div className="grid-two">
           <div>

@@ -48,7 +48,7 @@ function Profile({slug}) {
   const {data:s,loading,error,reload} = useFetch('/students/'+encodeURIComponent(slug));
   const [notice,setNotice] = useState('');
   async function copy() {
-    const url = window.location.origin + '/students/' + slug;
+    const url = window.location.origin + import.meta.env.BASE_URL + 'students/' + slug;
     try { await navigator.clipboard.writeText(url); setNotice('Profile link copied.'); }
     catch { setNotice(url); }
   }
@@ -74,7 +74,7 @@ function Profile({slug}) {
             {!!s.projects.length && <section className="panel stack"><h2>Projects</h2>{s.projects.map(p =>
               <Link key={p._id} to={'/projects/'+p._id}>{p.title} →</Link>)}</section>}
             {!!s.apps.length && <section className="panel stack"><h2>Published apps</h2>{s.apps.map(a =>
-              <a key={a._id} href={safeUrl(a.playStoreUrl) || safeUrl(a.demoUrl) || '/apps'} target="_blank" rel="noopener noreferrer">{a.name} ↗</a>)}</section>}
+              <a key={a._id} href={safeUrl(a.playStoreUrl) || safeUrl(a.demoUrl) || import.meta.env.BASE_URL + 'apps'} target="_blank" rel="noopener noreferrer">{a.name} ↗</a>)}</section>}
             {!!s.achievements.length && <section className="panel stack"><h2>Achievements</h2>{s.achievements.map(a =>
               <div key={a._id}><small className="muted">{a.category}</small><h3>{a.title}</h3></div>)}</section>}
           </div>

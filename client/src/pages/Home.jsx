@@ -199,7 +199,7 @@ export default function Home() {
       addressCountry: 'IN',
       streetAddress: 'Trichy Road, Sulur, Coimbatore',
     },
-    url: window.location.origin,
+    url: window.location.origin + import.meta.env.BASE_URL,
   }), []);
 
   const scrollReviews = (dir) => {
@@ -266,7 +266,7 @@ export default function Home() {
           <div ref={heroVisualRef} className="hero-visual">
             <div className="hero-visual-glow" aria-hidden="true" />
             <img
-              src="/hero-globe.webp"
+              src={import.meta.env.BASE_URL + 'hero-globe.webp'}
               alt="3D isometric Tech Space globe illustration with glowing amber core, UI windows, and connected AI network nodes"
               width={1024}
               height={764}

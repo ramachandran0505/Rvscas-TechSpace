@@ -1,7 +1,7 @@
 export function LogoMark({ size = 36 }) {
   return (
     <img
-      src="/rvscas-logo-128.png"
+      src={import.meta.env.BASE_URL + 'rvscas-logo-128.png'}
       alt=""
       width={size}
       height={size}

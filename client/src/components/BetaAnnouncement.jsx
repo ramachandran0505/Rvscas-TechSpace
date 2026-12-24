@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Icons } from './Icons';
 
 export const BETA_SITE_URL = 'https://mcatechspace.in';
-export const FEEDBACK_URL = 'https://www.rvscasmcafsd2k25.in/website-feedback';
+export const FEEDBACK_URL = import.meta.env.BASE_URL !== '/' ? import.meta.env.BASE_URL + 'website-feedback' : 'https://www.rvscasmcafsd2k25.in/website-feedback';
 
 const ALLOWED_HOSTNAMES = new Set([
   'rvscasmcafsd2k25.in',

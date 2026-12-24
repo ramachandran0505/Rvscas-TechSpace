@@ -1,15 +1,16 @@
 import { useEffect, useState, useCallback } from 'react';
 
+const TOKEN_KEY = import.meta.env.BASE_URL === '/' ? 'ds_token' : 'rvscas2k25_token';
 const BASE = (import.meta.env.VITE_API_URL || import.meta.env.API_URL || 'http://localhost:5001/api').replace(/\/$/, '');
 
 export const getToken = () => {
-  try { return localStorage.getItem('ds_token'); } catch { return null; }
+  try { return localStorage.getItem(TOKEN_KEY); } catch { return null; }
 };
 
 export const setToken = (t) => {
   try {
-    if (t) localStorage.setItem('ds_token', t);
-    else localStorage.removeItem('ds_token');
+    if (t) localStorage.setItem(TOKEN_KEY, t);
+    else localStorage.removeItem(TOKEN_KEY);
   } catch { /* storage unavailable */ }
 };
 

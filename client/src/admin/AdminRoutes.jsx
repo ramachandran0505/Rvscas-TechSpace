@@ -162,7 +162,7 @@ export default function AdminRoutes() {
     const out = (ev) => {
       setAuthed(false);
       setExpired(!!ev?.detail?.expired);
-      setReturnTo(window.location.pathname + window.location.search);
+      setReturnTo(window.location.pathname.slice(import.meta.env.BASE_URL.length - 1) + window.location.search);
     };
     window.addEventListener('ds-logout', out);
     return () => window.removeEventListener('ds-logout', out);
