@@ -4,8 +4,8 @@
   "description": "Innovation portal of the Department of MCA, RVS College of Arts and Science, Sulur, Coimbatore.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#faf7f5",
-  "theme_color": "#7c0201",
+  "background_color": "#ede9da",
+  "theme_color": "#1b242f",
   "orientation": "portrait-primary",
   "icons": [
     {

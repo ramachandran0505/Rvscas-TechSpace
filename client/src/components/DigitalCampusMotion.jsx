@@ -75,7 +75,7 @@ export function DigitalConstellation() {
           if (distSq < maxDistSq) {
             const alpha = (1 - Math.sqrt(distSq) / maxDist) * 0.22;
             ctx.strokeStyle = a.amber || b.amber
-              ? `rgba(255, 193, 7, ${alpha})`
+              ? `rgba(250, 174, 83, ${alpha})`
               : `rgba(255, 255, 255, ${alpha * 0.75})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -85,7 +85,7 @@ export function DigitalConstellation() {
           }
         }
 
-        ctx.fillStyle = a.amber ? 'rgba(255, 210, 76, 0.55)' : 'rgba(255, 255, 255, 0.42)';
+        ctx.fillStyle = a.amber ? 'rgba(250, 174, 83, 0.55)' : 'rgba(255, 255, 255, 0.42)';
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();

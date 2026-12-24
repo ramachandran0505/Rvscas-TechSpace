@@ -1,7 +1,7 @@
 .monthly-pick {
   display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
   gap:clamp(18px,4vw,60px); align-items:center;
-  background:radial-gradient(ellipse at top left,#932021,transparent 65%),#430507;
+  background:radial-gradient(ellipse at top left,#632329,transparent 65%),#1b242f;
   border-radius:20px; padding:clamp(20px,4vw,52px);
   margin-block-start:clamp(24px,4vw,56px); color:white; overflow-wrap:anywhere;
 }
